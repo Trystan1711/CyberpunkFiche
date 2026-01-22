@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Création Personnage Cyberpunk</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Courier New', monospace;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+      color: #00ffcc;
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: #1a1a1a;
+      border: 3px solid #00ffcc;
+      box-shadow: 0 0 30px rgba(0, 255, 204, 0.3);
+      padding: 30px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 32px;
+      letter-spacing: 4px;
+      text-shadow: 0 0 15px rgba(0, 255, 204, 0.7);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    .intro {
+      background: rgba(0, 31, 31, 0.3);
+      border: 1px solid #00ffcc;
+      padding: 20px;
+      margin-bottom: 30px;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .section {
+      margin-bottom: 30px;
+      padding: 20px;
+      background: rgba(0, 31, 31, 0.2);
+      border: 1px solid #00ffcc;
+    }
+
+    .section-title {
+      font-size: 20px;
+      color: #00ffcc;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      border-bottom: 2px solid #00ffcc;
+      padding-bottom: 10px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .field label {
+      color: #00ffcc;
+      margin-bottom: 5px;
+      font-size: 14px;
+      text-transform: uppercase;
+    }
+
+    .field input, .field select, .field textarea {
+      padding: 10px;
+      background: #0a0a0a;
+      border: 1px solid #00ffcc;
+      color: #fff;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+    }
+
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: #00ff88;
+      box-shadow: 0 0 10px rgba(0, 255, 204, 0.5);
+    }
+
+    .class-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 15px;
+    }
+
+    .class-card {
+      background: #0a0a0a;
+      border: 2px solid #00ffcc;
+      padding: 15px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .class-card:hover {
+      border-color: #00ff88;
+      box-shadow: 0 0 15px rgba(0, 255, 204, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .class-card.selected {
+      border-color: #00ff88;
+      background: rgba(0, 255, 204, 0.1);
+      box-shadow: 0 0 20px rgba(0, 255, 204, 0.6);
+    }
+
+    .class-name {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #00ffcc;
+    }
+
+    .class-desc {
+      font-size: 12px;
+      color: #aaa;
+      line-height: 1.4;
+    }
+
+    .traits-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .trait-list {
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .trait-item {
+      background: #0a0a0a;
+      border: 1px solid #00ffcc;
+      padding: 10px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .trait-item:hover {
+      border-color: #00ff88;
+      background: rgba(0, 255, 204, 0.05);
+    }
+
+    .trait-item.selected {
+      border-color: #00ff88;
+      background: rgba(0, 255, 204, 0.15);
+      box-shadow: 0 0 10px rgba(0, 255, 204, 0.4);
+    }
+
+    .trait-name {
+      font-weight: bold;
+      color: #00ffcc;
+      margin-bottom: 5px;
+    }
+
+    .trait-effect {
+      font-size: 11px;
+      color: #888;
+    }
+
+    .image-upload-zone {
+      border: 2px dashed #00ffcc;
+      padding: 30px;
+      text-align: center;
+      background: rgba(0, 31, 31, 0.2);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .image-upload-zone:hover {
+      border-color: #00ff88;
+      background: rgba(0, 255, 204, 0.05);
+    }
+
+    .image-preview {
+      max-width: 200px;
+      max-height: 200px;
+      margin: 10px auto;
+      border: 2px solid #00ffcc;
+    }
+
+    .image-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    #imageInput {
+      display: none;
+    }
+
+    .create-btn, .upload-btn {
+      padding: 15px;
+      background: #00ffcc;
+      border: none;
+      color: #000;
+      font-size: 18px;
+      font-weight: bold;
+      font-family: 'Courier New', monospace;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .create-btn {
+      width: 100%;
+    }
+
+    .upload-btn {
+      font-size: 14px;
+      padding: 10px 20px;
+    }
+
+    .create-btn:hover, .upload-btn:hover {
+      background: #00ff88;
+      box-shadow: 0 0 20px rgba(0, 255, 204, 0.7);
+    }
+
+    .create-btn:disabled {
+      background: #333;
+      color: #666;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .error-msg {
+      color: #ff0066;
+      text-align: center;
+      padding: 10px;
+      margin-top: 10px;
+      display: none;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #0a0a0a;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #00ffcc;
+      border-radius: 4px;
+    }
+
+    /* Modal styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.9);
+      overflow-y: auto;
+    }
+
+    .modal-content {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+      margin: 50px auto;
+      padding: 0;
+      border: 3px solid #00ffcc;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 800px;
+      box-shadow: 0 0 50px rgba(0, 255, 204, 0.5);
+      position: relative;
+    }
+
+    .modal-header {
+      background: linear-gradient(90deg, #001f1f 0%, #003333 100%);
+      padding: 20px;
+      border-bottom: 2px solid #00ffcc;
+      border-radius: 7px 7px 0 0;
+      position: relative;
+    }
+
+    .modal-title {
+      color: #00ffcc;
+      font-size: 24px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      text-shadow: 0 0 10px rgba(0, 255, 204, 0.5);
+      margin: 0;
+    }
+
+    .close {
+      color: #ff0066;
+      position: absolute;
+      right: 20px;
+      top: 20px;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .close:hover {
+      color: #ff3388;
+      text-shadow: 0 0 10px rgba(255, 0, 102, 0.6);
+    }
+
+    .modal-body {
+      padding: 30px;
+      color: #e0e0e0;
+    }
+
+    .class-image-container {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .class-image {
+      width: 100%;
+      max-width: 600px;
+      height: 400px;
+      border: 3px solid #00ffcc;
+      background: #0a0a0a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 8px;
+      box-shadow: 0 0 20px rgba(0, 255, 204, 0.4);
+      position: relative;
+    }
+
+    .class-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: crisp-edges;
+      transition: transform 0.3s ease;
+    }
+
+    .class-image:hover img {
+      transform: scale(1.05);
+    }
+
+    .class-description {
+      background: rgba(0, 31, 31, 0.3);
+      border: 1px solid #00ffcc;
+      padding: 20px;
+      margin-bottom: 30px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .class-section {
+      margin-bottom: 25px;
+    }
+
+    .class-section-title {
+      color: #00ffcc;
+      font-size: 18px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 15px;
+      border-bottom: 2px solid #00ffcc;
+      padding-bottom: 5px;
+    }
+
+    .attributes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .attribute-item {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid #00ffcc;
+      padding: 15px;
+      text-align: center;
+    }
+
+    .attribute-name {
+      color: #00ffcc;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .attribute-value {
+      font-size: 20px;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .skills-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+    }
+
+    .skill-item {
+      background: rgba(0, 0, 0, 0.2);
+      padding: 10px;
+      border-left: 3px solid #00ffcc;
+    }
+
+    .skill-name {
+      color: #00ffcc;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .skill-value {
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .power-item {
+      background: rgba(0, 31, 31, 0.3);
+      border: 1px solid #00ffcc;
+      padding: 15px;
+      margin-bottom: 15px;
+    }
+
+    .power-name {
+      color: #00ffcc;
+      font-weight: bold;
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .power-effect {
+      color: #e0e0e0;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .modal-buttons {
+      text-align: center;
+      padding: 20px;
+      border-top: 2px solid #00ffcc;
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+    }
+
+    .confirm-btn, .cancel-btn {
+      padding: 12px 30px;
+      cursor: pointer;
+      font-weight: bold;
+      font-family: 'Courier New', monospace;
+      text-transform: uppercase;
+      font-size: 14px;
+      letter-spacing: 2px;
+      transition: all 0.3s;
+      border: none;
+    }
+
+    .confirm-btn {
+      background-color: #00ffcc;
+      color: #000;
+    }
+
+    .confirm-btn:hover {
+      background-color: #00ff88;
+      box-shadow: 0 0 15px rgba(0, 255, 204, 0.6);
+    }
+
+    .cancel-btn {
+      background-color: #ff0066;
+      color: #fff;
+    }
+
+    .cancel-btn:hover {
+      background-color: #ff3388;
+      box-shadow: 0 0 15px rgba(255, 0, 102, 0.6);
+    }
+  </style>
+</head>
+  <div class="container">
+    <h1>═══ Création de Personnage ═══</h1>
+    
+    <div class="intro">
+      <p>Bienvenue dans le système de création de personnage pour l'univers Cyberpunk !</p>
+      <p>Dans un futur dystopique où les corporations règnent et le chrome remplace la chair, créez votre légende.</p>
+      <p>Choisissez votre origine, vos traits et forgez votre destinée dans les rues néon de Night City.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Informations Générales</div>
+      <div class="form-grid">
+        <div class="field">
+          <label>Prénom *</label>
+          <input type="text" id="prenom" required>
+        </div>
+        <div class="field">
+          <label>Nom *</label>
+          <input type="text" id="nom" required>
+        </div>
+        <div class="field">
+          <label>Âge *</label>
+          <input type="text" id="age" required>
+        </div>
+        <div class="field">
+          <label>Nationalité *</label>
+          <input type="text" id="nationalite" required>
+        </div>
+        <div class="field">
+          <label>Genre *</label>
+          <input type="text" id="genre" required>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Portrait du Personnage</div>
+      <div class="image-upload-zone" onclick="document.getElementById('imageInput').click()">
+        <div id="imagePreview">
+          <p>📷 Cliquez pour importer une image</p>
+          <p style="font-size: 12px; color: #666; margin-top: 10px;">Format : JPG, PNG (optionnel)</p>
+        </div>
+      </div>
+      <input type="file" id="imageInput" accept="image/*">
+    </div>
+
+    <div class="section">
+      <div class="section-title">Description Physique</div>
+      <p style="margin-bottom: 15px; color: #aaa;">Décrivez l'apparence de votre personnage ou générez une description aléatoire.</p>
+      <button class="upload-btn" onclick="generateRandomDescription()" style="margin-bottom: 15px; width: 100%;">
+        🎲 Générer Description Aléatoire
+      </button>
+      <textarea id="description" rows="6" style="width: 100%; background: #0a0a0a; border: 1px solid #00ffcc; color: #fff; padding: 10px; font-family: 'Courier New', monospace; resize: vertical;" placeholder="Décrivez l'apparence, le style, les implants cybernétiques..."></textarea>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Choisissez votre Classe *</div>
+      <div class="class-grid" id="classGrid"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Traits de Personnalité *</div>
+      <p style="margin-bottom: 15px; color: #aaa;">Sélectionnez un trait positif et un trait négatif pour définir votre personnage.</p>
+      <div class="traits-container">
+        <div>
+          <h3 style="color: #00ffcc; margin-bottom: 10px;">Trait Positif</h3>
+          <div class="trait-list" id="positiveTraits"></div>
+        </div>
+        <div>
+          <h3 style="color: #ff0066; margin-bottom: 10px;">Trait Négatif</h3>
+          <div class="trait-list" id="negativeTraits"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="error-msg" id="errorMsg">Veuillez remplir tous les champs obligatoires</div>
+    
+    <button class="create-btn" id="createBtn" onclick="createCharacter()">
+      Créer la Fiche de Personnage
+    </button>
+  </div>
+
+  <!-- Modal pour les détails de classe -->
+  <div id="classModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalClassTitle">Détails de la Classe</h2>
+        <span class="close" onclick="closeClassModal()">&times;</span>
+      </div>
+      <div class="modal-body" id="modalClassContent">
+        <!-- Le contenu sera généré dynamiquement -->
+      </div>
+      <div class="modal-buttons">
+        <button class="cancel-btn" onclick="closeClassModal()">Annuler</button>
+        <button class="confirm-btn" id="confirmClassBtn">Confirmer cette classe</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="cyberpunk_data.js"></script>
+  <script>
+    let selectedClass = null;
+    let selectedPositiveTrait = null;
+    let selectedNegativeTrait = null;
+    let uploadedImage = null;
+
+    // Données embarquées
+    const gameData = {
+      physical_descriptions: {
+        taille: ["Petit(e)", "Moyen(ne)", "Grand(e)", "Très grand(e)", "Massif(ve)"],
+        corpulence: ["Mince", "Athlétique", "Musclé(e)", "Imposant(e)", "Frêle"],
+        cheveux: ["Courts noirs", "Longs blancs", "Rasés", "Mohawk coloré", "Tresses cyber", "Néons intégrés"],
+        yeux: ["Naturels marron", "Naturels bleus", "Cybernétiques rouges", "Cybernétiques dorés", "Hétérochromes"],
+        peau: ["Claire", "Mate", "Sombre", "Tatouages lumineux", "Implants visibles"],
+        style: ["Corporatiste élégant", "Nomade usé", "Street kid coloré", "Tech minimaliste", "Punk agressif"],
+        signes_distinctifs: [
+          "Cicatrice au visage",
+          "Bras cybernétique chromé",
+          "Tatouage de gang",
+          "Implants lumineux",
+          "Port d'arme visible",
+          "Veste en cuir usée",
+          "Lunettes miroir permanentes"
+        ]
+      },
+      classes: {
+        corpo: { label: "Corpo", description: "Peu de gens quittent le monde des corporations en vie, et moins encore en conservant leur âme. Vous avez connu ça : vous avez contourné les règles, exploité des secrets et utilisé des informations comme des armes. Personne ne joue à la loyale. Il y a ceux qui gagnent, et ceux qui perdent." },
+        nomad: { label: "Nomad", description: "Parcourir les Badlands, fouiller des décharges, attaquer des dépôts de carburant : la vie sur la route n'avait rien de facile. Mais grandir dans un clan de nomades a des avantages. L'honnêteté, l'intégrité et l'amour de la liberté sont des qualités rares à Night City, et l'argent ne peut pas les acheter." },
+        streetkid: { label: "Street Kid", description: "Élevé dans les rues de Night City. Connaît tous les raccourcis et contacts locaux." },
+        netrunner: { label: "Netrunner", description: "Passer des nuits entières branché au réseau, voler des secrets que même les corpos ont oublié, survivre entre deux surtensions neuronales : la vie d'un netrunner est un équilibre fragile. Grandir dans les bas-fonds numériques apprend vite une chose : l'information vaut plus que les balles. À Night City, celui qui contrôle le Net contrôle la réalité, même sans jamais quitter l'ombre." },
+        rockerboy: { label: "Rockerboy", description: "Artiste rebelle et icône culturelle. Utilise l'art pour inspirer les masses." },
+        charcudoc: { label: "Charcudoc", description: "Médecin des rues spécialisé dans les implants et la chirurgie d'urgence." },
+        solo: { label: "Solo", description: "Mercenaire et combattant d'élite. Le meilleur dans l'art du combat." },
+        techie: { label: "Techie", description: "Génie technique capable de créer, modifier et réparer n'importe quoi." }
+      },
+      mental_traits: {
+        positive: [
+          {name: "Courageux", effect: "+2 Sang-froid face au danger direct"},
+          {name: "Analytique", effect: "+2 Analyse en situation complexe"},
+          {name: "Charismatique", effect: "+2 Persuasion lors de premiÃ¨re impression"},
+          {name: "Déterminé", effect: "+2 Concentration sur objectif principal"},
+          {name: "Empathique", effect: "+2 Persuasion Ã©motionnelle"},
+          {name: "Loyal", effect: "+2 tous jets pour protÃ©ger un alliÃ©"},
+          {name: "Créatif", effect: "+2 Tech pour solutions improvisées"},
+          {name: "Vigilant", effect: "+2 RÃ©flexes pour initiatives"}
+        ],
+        negative: [
+          {name: "Paranoïaque", effect: "-2 Persuasion avec inconnus"},
+          {name: "Impulsif", effect: "-2 Concentration, +2 Réflexes 1er tour"},
+          {name: "Arrogant", effect: "-2 Réseau informel"},
+          {name: "Cynique", effect: "-2 Persuasion émotionnelle"},
+          {name: "Imprudent", effect: "-2 Esquive en combat"},
+          {name: "Méfiant", effect: "-2 Charisme première rencontre"},
+          {name: "Asocial", effect: "-2 toutes interactions sociales longues"}
+        ]
+      }
+    };
+
+    initPage();
+
+    function initPage() {
+      loadClasses();
+      loadTraits();
+      setupImageUpload();
+    }
+
+    function loadClasses() {
+      const grid = document.getElementById('classGrid');
+      Object.entries(gameData.classes).forEach(([key, cls]) => {
+        const card = document.createElement('div');
+        card.className = 'class-card';
+        card.onclick = () => selectClass(key, card);
+        card.innerHTML = `
+          <div class="class-name">${cls.label}</div>
+          <div class="class-desc">${cls.description}</div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function selectClass(key, element) {
+      // Ne plus sélectionner directement, mais ouvrir le modal
+      showClassDetailsModal(key);
+    }
+
+    // Fonctions pour le modal des détails de classe
+    function showClassDetailsModal(classKey) {
+      const classData = gameData.classes[classKey];
+      
+      // Mettre à jour le titre du modal
+      document.getElementById('modalClassTitle').textContent = `Détails - ${classData.label}`;
+      
+      // Générer le contenu du modal
+      const modalContent = generateClassModalContent(classKey, classData);
+      document.getElementById('modalClassContent').innerHTML = modalContent;
+      
+      // Configurer le bouton de confirmation
+      const confirmBtn = document.getElementById('confirmClassBtn');
+      confirmBtn.onclick = () => confirmClassSelection(classKey);
+      
+      // Afficher le modal
+      document.getElementById('classModal').style.display = 'block';
+    }
+
+    function closeClassModal() {
+      document.getElementById('classModal').style.display = 'none';
+    }
+
+    function confirmClassSelection(classKey) {
+      // Sélectionner la classe
+      selectedClass = classKey;
+      
+      // Mettre à jour l'interface visuelle
+      document.querySelectorAll('.class-card').forEach(c => c.classList.remove('selected'));
+      const classCards = document.querySelectorAll('.class-card');
+      classCards.forEach(card => {
+        if (card.onclick.toString().includes(classKey)) {
+          card.classList.add('selected');
+        }
+      });
+      
+      // Fermer le modal
+      closeClassModal();
+    }
+
+    function generateClassModalContent(classKey, classData) {
+      // Récupérer les données complètes depuis le JSON
+      const fullClassData = getFullClassData(classKey);
+      // Mapper les clés de classe aux noms d'images
+      const imageMap = {
+        'corpo': 'corpo',
+        'nomad': 'nomad',
+        'streetkid': 'streetkid',
+        'netrunner': 'netrunner',
+        'rockerboy': 'rockerboy',
+        'charcudoc': 'ripperdoc', // charcudoc utilise ripperdoc.jpg
+        'solo': 'solo',
+        'techie': 'techie'
+      };
+      const imageName = imageMap[classKey] || classKey;
+      const imagePath = `img/${imageName}.jpg`;
+      
+      // Image de classe depuis le JSON
+     const classImageHtml = `
+    <div class="class-image-container">
+      <div class="class-image">
+        <img src="${imagePath}" 
+             alt="${classData.label}" 
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <div style="display:none; color:#00ffcc;">Image non trouvée</div>
+      </div>
+    </div>
+  `;
+
+      // Description
+      const descriptionHtml = `
+        <div class="class-description">
+          ${classData.description}
+        </div>
+      `;
+      
+      // Attributs
+      let attributesHtml = '<div class="attributes-grid">';
+      if (fullClassData && fullClassData.attributes) {
+        for (const [attrName, attrValue] of Object.entries(fullClassData.attributes)) {
+          attributesHtml += `
+            <div class="attribute-item">
+              <div class="attribute-name">${attrName}</div>
+              <div class="attribute-value">${attrValue}</div>
+            </div>
+          `;
+        }
+      }
+      attributesHtml += '</div>';
+
+      // Compétences
+      let skillsHtml = '<div class="skills-list">';
+      if (fullClassData && fullClassData.subskills) {
+        for (const [attrName, skills] of Object.entries(fullClassData.subskills)) {
+          for (const [skillName, skillValue] of Object.entries(skills)) {
+            skillsHtml += `
+              <div class="skill-item">
+                <div class="skill-name">${skillName}</div>
+                <div class="skill-value">Niveau ${skillValue}</div>
+              </div>
+            `;
+          }
+        }
+      }
+      skillsHtml += '</div>';
+
+      // Pouvoirs
+      let powersHtml = '';
+      if (fullClassData && fullClassData.powers) {
+        powersHtml += `
+          <div class="power-item">
+            <div class="power-name">🛡️ Pouvoir Passif : ${fullClassData.powers.passive.name}</div>
+            <div class="power-effect">${fullClassData.powers.passive.effect}</div>
+          </div>
+          <div class="power-item">
+            <div class="power-name">⚡ Pouvoir Actif : ${fullClassData.powers.active.name}</div>
+            <div class="power-effect">${fullClassData.powers.active.effect}</div>
+          </div>
+        `;
+      }
+
+      return `
+        ${classImageHtml}
+        
+        <div class="class-section">
+          <h3 class="class-section-title">Description</h3>
+          ${descriptionHtml}
+        </div>
+
+        <div class="class-section">
+          <h3 class="class-section-title">Attributs Principaux</h3>
+          ${attributesHtml}
+        </div>
+
+        <div class="class-section">
+          <h3 class="class-section-title">Compétences Spécialisées</h3>
+          ${skillsHtml}
+        </div>
+
+        <div class="class-section">
+          <h3 class="class-section-title">Talents & Pouvoirs</h3>
+          ${powersHtml}
+        </div>
+      `;
+    }
+
+    function getFullClassData(classKey) {
+      // DonnÃ©es complÃ¨tes des classes avec attributs, compÃ©tences, pouvoirs et images
+      const fullClassesData = {
+        corpo: {
+          image: "corpo.png",
+          attributes: { "RÃ©flexes": 5, "Technique": 7, "Intelligence": 8, "Sang-froid": 7, "Charisme": 9, "Force": 5 },
+          subskills: { "Charisme": { "Persuasion": 4, "Mensonge": 3, "RÃ©seau": 5 }, "Intelligence": { "Analyse": 3 } },
+          powers: {
+            passive: { name: "Influence Corporatiste", effect: "TrÃ¨s fort socialement, jamais auto-win. +2 en nÃ©gociation avec des corpos." },
+            active: { name: "RÃ©seau d'Influence", effect: "Une fois par session, peut appeler un contact haut placÃ© pour obtenir des informations ou de l'aide." }
+          }
+        },
+        nomad: {
+          image: "nomad.png",
+          attributes: { "RÃ©flexes": 7, "Technique": 7, "Intelligence": 6, "Sang-froid": 7, "Charisme": 5, "Force": 8 },
+          subskills: { "Force": { "AthlÃ©tisme": 4 }, "RÃ©flexes": { "Armes Ã  feu": 4 }, "Technique": { "Drones & systÃ¨mes": 3 }, "Intelligence": { "Analyse": 2 } },
+          powers: {
+            passive: { name: "Lien Familial", effect: "Physique + mobilitÃ© solides. Peut toujours compter sur sa famille nomade." },
+            active: { name: "RÃ©paration d'Urgence", effect: "Peut rÃ©parer un vÃ©hicule ou Ã©quipement en combat avec un jet de Technique." }
+          }
+        },
+        streetkid: {
+          image: "streetkid.png",
+          attributes: { "RÃ©flexes": 8, "Technique": 5, "Intelligence": 6, "Sang-froid": 7, "Charisme": 7, "Force": 6 },
+          subskills: { "RÃ©flexes": { "FurtivitÃ©": 4, "Armes Ã  feu": 2 }, "Charisme": { "RÃ©seau": 4, "Mensonge": 3 } },
+          powers: {
+            passive: { name: "Instinct de Rue", effect: "TrÃ¨s polyvalent, jamais dominant. ConnaÃ®t les dangers de la rue instinctivement." },
+            active: { name: "Connaissance Locale", effect: "+3 Ã  tout jet liÃ© Ã  Night City (contacts, lieux, gangs)." }
+          }
+        },
+        netrunner: {
+          image: "netrunner.png",
+          attributes: { "RÃ©flexes": 5, "Technique": 9, "Intelligence": 9, "Sang-froid": 7, "Charisme": 4, "Force": 3 },
+          subskills: { "Intelligence": { "Piratage": 5, "Analyse": 3 }, "Sang-froid": { "Concentration": 4 }, "Technique": { "Cyberware": 3 } },
+          powers: {
+            passive: { name: "PrÃ©sence FantÃ´me", effect: "Laisse trÃ¨s peu de traces numÃ©riques lors du piratage." },
+            active: { name: "Overclock", effect: "+2 Piratage pendant une scÃ¨ne (+1 cyberpsychose). Peut atteindre 16 temporairement." }
+          }
+        },
+        rockerboy: {
+          image: "rockerboy.png",
+          attributes: { "RÃ©flexes": 6, "Technique": 5, "Intelligence": 6, "Sang-froid": 6, "Charisme": 9, "Force": 5 },
+          subskills: { "Charisme": { "Persuasion": 5, "RÃ©seau": 4, "Mensonge": 3 }, "Force": { "Armes de mÃªlÃ©e": 2 } },
+          powers: {
+            passive: { name: "Voix du Peuple", effect: "Ultra fort en influence sociale et manipulation des foules." },
+            active: { name: "Performance Charismatique", effect: "Peut inspirer des alliÃ©s pour +2 Ã  leurs jets pendant une scÃ¨ne." }
+          }
+        },
+        charcudoc: {
+          image: "charcudoc.png",
+          attributes: { "RÃ©flexes": 5, "Technique": 7, "Intelligence": 9, "Sang-froid": 7, "Charisme": 4, "Force": 4 },
+          subskills: { "Intelligence": { "MÃ©decine / Soins": 5, "Analyse": 4 }, "Sang-froid": { "Concentration": 3 }, "Technique": { "Cyberware": 2 } },
+          powers: {
+            passive: { name: "Expertise MÃ©dicale", effect: "Peut stabiliser n'importe quelle blessure avec les bons outils." },
+            active: { name: "Chirurgie Express", effect: "Peut dÃ©passer 14 en urgence lors de soins critiques. Ignore 1 malus de stress." }
+          }
+        },
+        solo: {
+          image: "solo.png",
+          attributes: { "RÃ©flexes": 9, "Technique": 5, "Intelligence": 6, "Sang-froid": 8, "Charisme": 3, "Force": 8 },
+          subskills: { "RÃ©flexes": { "Armes Ã  feu": 5, "Esquive": 4 }, "Force": { "Armes de mÃªlÃ©e": 4 }, "Sang-froid": { "Intimidation": 3 } },
+          powers: {
+            passive: { name: "Instinct de Tueur", effect: "Meilleur combattant. Ignore le premier malus de stress en combat." },
+            active: { name: "PrÃ©cision Mortelle", effect: "+2 Armes Ã  feu ou mÃªlÃ©e sur une attaque ciblÃ©e." }
+          }
+        },
+        techie: {
+          image: "techie.png",
+          attributes: { "RÃ©flexes": 5, "Technique": 9, "Intelligence": 8, "Sang-froid": 6, "Charisme": 4, "Force": 4 },
+          subskills: { "Technique": { "IngÃ©nierie / RÃ©parations": 5, "Drones & systÃ¨mes": 4, "Cyberware": 3 }, "Intelligence": { "Analyse": 3 } },
+          powers: {
+            passive: { name: "Inventeur", effect: "Peut crÃ©er des gadgets improvisÃ©s avec des matÃ©riaux de base." },
+            active: { name: "Modification Rapide", effect: "AmÃ©liore temporairement un Ã©quipement ou arme (+1 efficacitÃ©, dure une scÃ¨ne)." }
+          }
+        }
+      };
+      
+      return fullClassesData[classKey] || null;
+    }
+
+    // Fermer le modal en cliquant en dehors
+    window.onclick = function(event) {
+      const modal = document.getElementById('classModal');
+      if (event.target === modal) {
+        closeClassModal();
+      }
+    }
+
+    function loadTraits() {
+      const posDiv = document.getElementById('positiveTraits');
+      const negDiv = document.getElementById('negativeTraits');
+
+      gameData.mental_traits.positive.forEach(trait => {
+        const div = document.createElement('div');
+        div.className = 'trait-item';
+        div.onclick = () => selectTrait('positive', trait, div);
+        div.innerHTML = `
+          <div class="trait-name">${trait.name}</div>
+          <div class="trait-effect">${trait.effect}</div>
+        `;
+        posDiv.appendChild(div);
+      });
+
+      gameData.mental_traits.negative.forEach(trait => {
+        const div = document.createElement('div');
+        div.className = 'trait-item';
+        div.onclick = () => selectTrait('negative', trait, div);
+        div.innerHTML = `
+          <div class="trait-name">${trait.name}</div>
+          <div class="trait-effect">${trait.effect}</div>
+        `;
+        negDiv.appendChild(div);
+      });
+    }
+
+    function selectTrait(type, trait, element) {
+      if (type === 'positive') {
+        document.querySelectorAll('#positiveTraits .trait-item').forEach(t => t.classList.remove('selected'));
+        selectedPositiveTrait = trait;
+      } else {
+        document.querySelectorAll('#negativeTraits .trait-item').forEach(t => t.classList.remove('selected'));
+        selectedNegativeTrait = trait;
+      }
+      element.classList.add('selected');
+    }
+
+    function setupImageUpload() {
+      document.getElementById('imageInput').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = function(event) {
+            uploadedImage = event.target.result;
+            document.getElementById('imagePreview').innerHTML = 
+              `<img src="${event.target.result}" class="image-preview" alt="Portrait">`;
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+    }
+
+    function generateRandomDescription() {
+      const desc = gameData.physical_descriptions;
+      const random = (arr) => arr[Math.floor(Math.random() * arr.length)];
+      
+      const description = `Taille : ${random(desc.taille)}
+Corpulence : ${random(desc.corpulence)}
+Cheveux : ${random(desc.cheveux)}
+Yeux : ${random(desc.yeux)}
+Peau : ${random(desc.peau)}
+Style vestimentaire : ${random(desc.style)}
+Signe distinctif : ${random(desc.signes_distinctifs)}`;
+
+      document.getElementById('description').value = description;
+    }
+
+    function createCharacter() {
+      const prenom = document.getElementById('prenom').value.trim();
+      const nom = document.getElementById('nom').value.trim();
+      const age = document.getElementById('age').value.trim();
+      const nationalite = document.getElementById('nationalite').value.trim();
+      const genre = document.getElementById('genre').value.trim();
+      const description = document.getElementById('description').value.trim();
+
+      const errorMsg = document.getElementById('errorMsg');
+
+      if (!prenom || !nom || !age || !nationalite || !genre || !selectedClass || !selectedPositiveTrait || !selectedNegativeTrait) {
+        errorMsg.style.display = 'block';
+        return;
+      }
+
+      errorMsg.style.display = 'none';
+
+      const character = {
+        prenom,
+        nom,
+        age,
+        nationalite,
+        genre,
+        description,
+        classe: selectedClass,
+        positiveTrait: selectedPositiveTrait,
+        negativeTrait: selectedNegativeTrait,
+        image: uploadedImage
+      };
+
+      localStorage.setItem('cyberpunkCharacter', JSON.stringify(character));
+      window.location.href = 'fiche.html';
+    }
+  </script>
+</body>
+</html>
