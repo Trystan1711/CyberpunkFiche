@@ -9,23 +9,27 @@
         "Technique": 7,
         "Intelligence": 8,
         "Sang-froid": 7,
-        "Charisme": 9,
-        "Force": 5
+        "Charisme": 8,
+        "Force": 4
       },
       "subskills": {
         "Charisme": {
-          "Persuasion": 4,
+          "Persuasion": 3,
           "Mensonge": 3,
-          "Réseau": 5
+          "Réseau": 4
         },
         "Intelligence": {
           "Analyse": 3
+        },
+        "Sang-froid": {
+          "Résistance_cyberattack": 3
         }
+
       },
       "powers": {
         "passive": {
           "name": "Influence Corporatiste",
-          "effect": "Très fort socialement, jamais auto-win. +2 en négociation avec des corpos."
+          "effect": "Très fort socialement, +2 de charisme "
         },
         "active": {
           "name": "Réseau d'Influence",
@@ -34,7 +38,7 @@
       },
       "cyber": {
         "base_resistance": 6,
-        "ram_bonus": 1
+        "ram_bonus": 3
       }
      
       
@@ -46,23 +50,23 @@
       "attributes": {
         "Réflexes": 7,
         "Technique": 7,
-        "Intelligence": 6,
+        "Intelligence": 5,
         "Sang-froid": 7,
-        "Charisme": 5,
+        "Charisme": 4,
         "Force": 8
       },
       "subskills": {
         "Force": {
-          "Athlétisme": 4
+          "Athlétisme": 4,
+          "Resistance": 4
         },
+        
         "Réflexes": {
-          "Armes à feu": 4
+          "Armes à feu": 3
         },
         "Technique": {
-          "Drones & systèmes": 3
-        },
-        "Intelligence": {
-          "Analyse": 2
+          "Véhicule": 5,
+          "Ingénierie / Réparations":2
         }
       },
       "powers": {
@@ -235,8 +239,7 @@
     },
     "solo": {
       "label": "Solo",
-      "short_description": "Mercenaire et combattant d'élite. Maître du combat.",
-      "description": "Vous êtes un professionnel. Pas un tueur à gages, pas un psychopathe : un spécialiste. Chaque mouvement est calculé, chaque balle compte, chaque combat est une démonstration de maîtrise. Le combat est votre art, et vous l'avez perfectionné jusqu'à en faire une science. Mercenaire et combattant d'élite, vous êtes le meilleur dans l'art du combat. Les corpos vous paient cher, et pour cause : quand vous êtes engagé, le travail est fait, proprement et efficacement.",
+      "description": "Mercenaire et combattant d'élite. Le meilleur dans l'art du combat.",
       "attributes": {
         "Réflexes": 9,
         "Technique": 5,
@@ -275,8 +278,7 @@
     },
     "techie": {
       "label": "Techie",
-      "short_description": "Génie technique. Crée, modifie et répare n'importe quoi.",
-      "description": "Pour vous, la technologie n'est pas un outil, c'est une extension de vous-même. Vous comprenez les machines comme d'autres comprennent les gens. Un drone cassé ? Vous le réparez. Un système de sécurité trop complexe ? Vous le contournez. Un gadget qui n'existe pas encore ? Vous l'inventez. Génie technique capable de créer, modifier et réparer n'importe quoi, vous transformez la ferraille en armes et les déchets en trésors. Dans un monde de chrome et de circuits, vous êtes l'artisan qui façonne l'avenir.",
+      "description": "Génie technique capable de créer, modifier et réparer n'importe quoi.",
       "attributes": {
         "Réflexes": 5,
         "Technique": 9,
@@ -313,12 +315,12 @@
     }
   },
   "all_subskills": {
-    "Réflexes": ["Armes à feu", "Furtivité", "Esquive"],
-    "Technique": ["Ingénierie / Réparations", "Cyberware", "Drones & systèmes"],
-    "Intelligence": ["Piratage", "Analyse", "Médecine / Soins"],
-    "Sang-froid": ["Résistance au stress", "Intimidation", "Concentration"],
-    "Charisme": ["Persuasion", "Mensonge", "Réseau"],
-    "Force": ["Armes de mêlée", "Athlétisme", "Brutalité"]
+    "Réflexes": ["Arme à feu", "Vélocité", "Réaction"],
+  "Force": ["Arme de mêlée", "Athlétisme", "Résistance"],
+  "Sang-froid": ["Concentration", "Discrétion", "Résistance_cyberattack"],
+  "Technique": ["Cyberware", "Ingénierie", "Véhicule"],
+  "Intelligence": ["Piratage", "Analyse", "Médecine"],
+  "Charisme": ["Intimidation", "Persuasion", "Réseau"]
   },
   "physical_descriptions": {
     "taille": ["Petit(e)", "Moyen(ne)", "Grand(e)", "Très grand(e)", "Massif(ve)"],
