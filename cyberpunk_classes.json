@@ -8,40 +8,35 @@
         "Réflexes": 5,
         "Technique": 7,
         "Intelligence": 8,
-        "Sang-froid": 7,
+        "Sang-froid": 6,
         "Charisme": 8,
         "Force": 4
       },
       "subskills": {
         "Charisme": {
           "Persuasion": 3,
-          "Mensonge": 3,
           "Réseau": 4
         },
         "Intelligence": {
-          "Analyse": 3
+          "Analyse": 3,
+          "Piratage":1
         },
         "Sang-froid": {
-          "Résistance_cyberattack": 3
+          "Résistance_cyberattack": 1
         }
+        
 
       },
       "powers": {
-        "passive": {
-          "name": "Influence Corporatiste",
-          "effect": "Très fort socialement, +2 de charisme "
-        },
         "active": {
           "name": "Réseau d'Influence",
           "effect": "Une fois par session, peut appeler un contact haut placé pour obtenir des informations ou de l'aide."
         }
       },
       "cyber": {
-        "base_resistance": 6,
-        "ram_bonus": 3
+        "stabilite_cybernetique": 90,
+        "ram": 12
       }
-     
-      
     },
     "nomad": {
       "label": "Nomad",
@@ -57,70 +52,67 @@
       },
       "subskills": {
         "Force": {
-          "Athlétisme": 4,
-          "Resistance": 4
+          "Athlétisme": 3,
+          "Résistance": 3
         },
-        
         "Réflexes": {
-          "Armes à feu": 3
+          "Arme à feu": 3
         },
         "Technique": {
           "Véhicule": 5,
-          "Ingénierie / Réparations":2
+          "Ingénierie": 1
         }
       },
       "powers": {
-        "passive": {
-          "name": "Lien Familial",
-          "effect": "Physique + mobilité solides. Peut toujours compter sur sa famille nomade."
-        },
         "active": {
-          "name": "Réparation d'Urgence",
-          "effect": "Peut réparer un véhicule ou équipement en combat avec un jet de Technique."
+          "name": "Fuite d'Urgence",
+          "effect": "Peut fuir de n'importe quel combat"
         }
       },
       "cyber": {
-        "base_resistance": 7,
-        "ram_bonus": 0
+        "stabilite_cybernetique": 100,
+        "ram": 5
       }
     },
     "streetkid": {
       "label": "Street Kid",
       "short_description": "Élevé dans les rues de Night City. Connaît tous les raccourcis.",
-      "description": "Vous avez grandi dans les rues de Night City, apprenant à survivre avant même de savoir marcher. Les rues sont votre maison, et vous connaissez chaque allée sombre, chaque passage secret, chaque contact qui compte. Vous savez qui peut vous aider et qui veut vous nuire. La rue vous a enseigné que la confiance se mérite, mais une fois gagnée, elle vaut plus que l'or. Polyvalent et débrouillard, vous êtes l'incarnation même de l'esprit de survie urbaine.",
+      "description": "Pour comprendre la rue, on dit qu'il faut y avoir vécu. Vous avez grandi au milieu des gangs, des fixers, des poupées et des petits revendeurs. Dans ce milieu, la loi de la jungle impose aux faibles de servir les forts : c'est la seule loi de Night City que vous n'avez pas encore réussi à enfreindre. Polyvalent et débrouillard, vous êtes l'incarnation même de l'esprit de survie urbaine.",
       "attributes": {
         "Réflexes": 8,
         "Technique": 5,
         "Intelligence": 6,
         "Sang-froid": 7,
-        "Charisme": 7,
+        "Charisme": 6,
         "Force": 6
       },
       "subskills": {
         "Réflexes": {
-          "Furtivité": 4,
-          "Armes à feu": 2
+          "Arme à feu": 2,
+          "Réaction": 2
         },
         "Charisme": {
-          "Réseau": 4,
-          "Mensonge": 3
+          "Réseau": 1,
+          "Persuasion": 3
+        },
+        "Sang-froid": {
+          "Discrétion": 4
+        },
+        "Force":{
+          "Athlétisme":1
         }
+
       },
       "powers": {
-        "passive": {
-          "name": "Instinct de Rue",
-          "effect": "Très polyvalent, jamais dominant. Connaît les dangers de la rue instinctivement."
-        },
         "active": {
           "name": "Connaissance Locale",
-          "effect": "+3 à tout jet lié à Night City (contacts, lieux, gangs)."
+          "effect": "+2 Charisme (fixer, gang)."
         }
       },
       "cyber": {
-        "base_resistance": 6,
-        "ram_bonus": 1
+        "stabilite_cybernetique": 100,
+        "ram": 8
       }
-
     },
     "netrunner": {
       "label": "Netrunner",
@@ -132,186 +124,182 @@
         "Intelligence": 9,
         "Sang-froid": 7,
         "Charisme": 4,
-        "Force": 3
-      },
-      "subskills": {
-        "Intelligence": {
-          "Piratage": 5,
-          "Analyse": 3
-        },
-        "Sang-froid": {
-          "Concentration": 4
-        },
-        "Technique": {
-          "Cyberware": 3
-        }
-      },
-      "powers": {
-        "passive": {
-          "name": "Présence Fantôme",
-          "effect": "Laisse très peu de traces numériques lors du piratage."
-        },
-        "active": {
-          "name": "Overclock",
-          "effect": "+2 Piratage pendant une scène (+1 cyberpsychose). Peut atteindre 16 temporairement."
-        }
-      },
-      "cyber": {
-        "base_resistance": 5,
-        "ram_bonus": 3
-      }
-    },
-    "rockerboy": {
-      "label": "Rockerboy",
-      "short_description": "Artiste rebelle et icône culturelle. Inspire les masses.",
-      "description": "Votre voix est une arme, votre art une révolution. Dans un monde où les corporations écrasent l'individualité, vous êtes la voix de ceux qui refusent de se taire. Chaque performance est un acte de résistance, chaque chanson un appel à la rébellion. Les masses vous suivent, car vous représentez ce qu'elles aspirent à être : libres, authentiques, indomptables. Utilisez l'art pour inspirer, mobiliser et changer le monde, une note à la fois.",
-      "attributes": {
-        "Réflexes": 6,
-        "Technique": 5,
-        "Intelligence": 6,
-        "Sang-froid": 6,
-        "Charisme": 9,
-        "Force": 5
-      },
-      "subskills": {
-        "Charisme": {
-          "Persuasion": 5,
-          "Réseau": 4,
-          "Mensonge": 3
-        },
-        "Force": {
-          "Armes de mêlée": 2
-        }
-      },
-      "powers": {
-        "passive": {
-          "name": "Voix du Peuple",
-          "effect": "Ultra fort en influence sociale et manipulation des foules."
-        },
-        "active": {
-          "name": "Performance Charismatique",
-          "effect": "Peut inspirer des alliés pour +2 à leurs jets pendant une scène."
-        }
-      },
-      "cyber": {
-        "base_resistance": 6,
-        "ram_bonus": 0
-      }
-    },
-    "charcudoc": {
-      "label": "Charcudoc",
-      "short_description": "Médecin des rues. Spécialiste des implants cybernétiques.",
-      "description": "Quand les hôpitaux corporatistes refusent les patients sans assurance, vous êtes là. Médecin des rues, chirurgien improvisé, expert en implants cybernétiques : vous sauvez des vies que personne d'autre ne veut toucher. Votre clinique est un entrepôt, vos outils sont ce que vous pouvez vous procurer, mais vos compétences sont inestimables. Spécialisé dans les implants et la chirurgie d'urgence, vous êtes souvent la dernière chance entre la vie et la mort dans les quartiers oubliés de Night City.",
-      "attributes": {
-        "Réflexes": 5,
-        "Technique": 7,
-        "Intelligence": 9,
-        "Sang-froid": 7,
-        "Charisme": 4,
         "Force": 4
       },
       "subskills": {
         "Intelligence": {
-          "Médecine / Soins": 5,
-          "Analyse": 4
+          "Piratage": 4,
+          "Analyse": 3
         },
         "Sang-froid": {
-          "Concentration": 3
+          "Concentration": 2,
+          "Résistance_cyberattack": 4
         },
         "Technique": {
           "Cyberware": 2
         }
       },
       "powers": {
-        "passive": {
-          "name": "Expertise Médicale",
-          "effect": "Peut stabiliser n'importe quelle blessure avec les bons outils."
-        },
         "active": {
-          "name": "Chirurgie Express",
-          "effect": "Peut dépasser 14 en urgence lors de soins critiques. Ignore 1 malus de stress."
+          "name": "Geek de merde",
+          "effect": "Bonus de degats sur n'importe quel ennemi trop chromé"
         }
       },
       "cyber": {
-        "base_resistance": 6,
-        "ram_bonus": 1
+        "stabilite_cybernetique": 110,
+        "ram": 20
+      }
+    },
+    "rockerboy": {
+      "label": "Rockerboy",
+      "short_description": "Artiste rebelle et icône culturelle. Inspire les masses.",
+      "description": " On vous a dit de baisser le volume. Vous avez monté à fond. Dans un monde où les corporations possèdent tout jusqu'aux rêves des gens, votre musique est un virus qu'aucune I.C.E ne peut arrêter. Vous avez vu des légendes tomber comme  Silverhand, et c’est  impossible pour vous de vendre votre âme à des corpos comme Eurodyne l'a fait . Vous faites de la musique pour donner au gens l’espoir de lutter et même si votre tête est mise prix continuez à jouer. Parce qu'une révolution sans bande-son, ça pue un peu la merde non ? Utilisez l'art pour inspirer, mobiliser et changer le monde, une note à la fois.",
+      "attributes": {
+        "Réflexes": 6,
+        "Technique": 5,
+        "Intelligence": 6,
+        "Sang-froid": 6,
+        "Charisme": 9,
+        "Force": 4
+      },
+      "subskills": {
+        "Charisme": {
+          "Persuasion": 4,
+          "Réseau": 3
+        },
+       
+        "Intelligence":{
+          "Analyse":2 
+        },
+        "Force": {
+          "Arme de mêlée": 2
+        },
+        "Sang-froid": {
+          "Concentration": 2 
+        }
+      },
+      "powers": {
+        "active": {
+          "name": "Performance Charismatique",
+          "effect": "Peut inspirer des alliés pour +2 à leurs jets pendant une scène."
+        }
+      },
+      "cyber": {
+        "stabilite_cybernetique": 90,
+        "ram": 3
+      }
+    },
+    "charcudoc": {
+      "label": "Charcudoc",
+      "short_description": "Médecin des rues. Spécialiste des implants cybernétiques.",
+      "description": " Le serment d'Hippocrate ne vaut rien quand votre patient saigne sur une table rouillée dans une ruelle de Kabuki. Vous avez appris la médecine là où les manuels ne vont pas :  dans le bourdonnement des implants défaillants, dans les yeux de ceux que Trauma Team a laissés crever. Vos mains ont sauvé plus de vies que n'importe quel chirurgien corpo dans sa clinique climatisée .Chrome défectueux, cyberpsychose naissante – vous avez tout vu, tout réparé ou presque. Certains vous appellent le boucher, d'autre le sauveur, tout dépend de ce que vous avez bu la veille ..Spécialisé dans les implants et la chirurgie d'urgence, vous êtes souvent la dernière chance entre la vie et la mort dans les quartiers oubliés de Night City.",
+      "attributes": {
+        "Réflexes": 6,
+        "Technique": 7,
+        "Intelligence": 9,
+        "Sang-froid": 7,
+        "Charisme": 4,
+        "Force": 5
+      },
+      "subskills": {
+        "Intelligence": {
+          "Médecine": 4,
+          "Analyse": 4
+        },
+        "Sang-froid": {
+          "Concentration": 3,
+          "Résistance_cyberattack": 2
+        },
+        "Technique": {
+          "Cyberware": 3
+        }
+      },
+      "powers": {
+        "active": {
+          "name": "Chirurgie Express",
+          "effect": "Peut redonner 50% de la vie d'un allié "
+        }
+      },
+      "cyber": {
+        "stabilite_cybernetique": 105,
+        "ram": 10
       }
     },
     "solo": {
       "label": "Solo",
-      "description": "Mercenaire et combattant d'élite. Le meilleur dans l'art du combat.",
+      "short_description": "Mercenaire et combattant d'élite. Le meilleur dans l'art du combat.",
+      "description": "Morgan Blackhand disait : 'Style over substance'. Vous dites : 'Les morts n'ont pas de style'. Vous avez survécu à trois guerres corpo, deux raids de gang, et un nombre incalculable de contrats qui auraient dû vous tuer. Votre réputation vous précède comme une ombre armée. Quand vous entrez dans une pièce, les armes se chargent. Quand vous sortez, les corps refroidissent. Votre job ? Décider qui, quand, et pour combien d'eddies ,rien de personnel, c'est juste du business. Vous n'êtes pas un meurtrier, juste un professionnel. ",
       "attributes": {
-        "Réflexes": 9,
-        "Technique": 5,
+        "Réflexes": 8,
+        "Technique": 3,
         "Intelligence": 6,
-        "Sang-froid": 8,
-        "Charisme": 3,
+        "Sang-froid": 6,
+        "Charisme": 5,
         "Force": 8
       },
       "subskills": {
         "Réflexes": {
-          "Armes à feu": 5,
-          "Esquive": 4
+          "Arme à feu": 3,
+          "Vélocité": 2
         },
         "Force": {
-          "Armes de mêlée": 4
+          "Arme de mêlée": 4
         },
         "Sang-froid": {
-          "Intimidation": 3
+          "Résistance_cyberattack": 3
+        },
+        "Charisme": {
+          "Intimidation": 2
         }
       },
       "powers": {
-        "passive": {
-          "name": "Instinct de Tueur",
-          "effect": "Meilleur combattant. Ignore le premier malus de stress en combat."
-        },
         "active": {
-          "name": "Précision Mortelle",
-          "effect": "+2 Armes à feu ou mêlée sur une attaque ciblée."
+          "name": "Fierté Soldat",
+          "effect": "Ne ressent aucun degats pendant 2 tours"
         }
       },
       "cyber": {
-        "base_resistance": 7,
-        "ram_bonus": 0
+        "stabilite_cybernetique": 95,
+        "ram": 5
       }
-
     },
     "techie": {
       "label": "Techie",
-      "description": "Génie technique capable de créer, modifier et réparer n'importe quoi.",
+      "short_description": "Génie technique capable de créer, modifier et réparer n'importe quoi.",
+      "description": "Dans un monde où la technologie dicte qui vit et qui meurt, vous êtes celui qui la comprend, la plie, la transforme. Vous avez passé votre vie à démonter, reconstruire, améliorer. Chaque machine a ses secrets, et vous savez les leur arracher. Des implants de contrebande aux armes modifiées, de la réparation d'urgence à l'invention pure, vous êtes l'architecte du possible dans un monde de limitations.",
       "attributes": {
         "Réflexes": 5,
         "Technique": 9,
         "Intelligence": 8,
         "Sang-froid": 6,
         "Charisme": 4,
-        "Force": 4
+        "Force": 6
       },
       "subskills": {
         "Technique": {
-          "Ingénierie / Réparations": 5,
-          "Drones & systèmes": 4,
-          "Cyberware": 3
+          "Ingénierie": 4,
+          "Cyberware": 4,
+          "Véhicule": 1
         },
         "Intelligence": {
           "Analyse": 3
+        },
+
+        "Force":{
+          "Arme de mêlée":3
         }
+        
       },
       "powers": {
-        "passive": {
-          "name": "Inventeur",
-          "effect": "Peut créer des gadgets improvisés avec des matériaux de base."
-        },
         "active": {
-          "name": "Modification Rapide",
-          "effect": "Améliore temporairement un équipement ou arme (+1 efficacité, dure une scène)."
+          "name": "Trouvaille",
+          "effect": "Peut trouver un objet random dans son sac "
         }
       },
       "cyber": {
-        "base_resistance": 6,
-        "ram_bonus": 2
+        "stabilite_cybernetique": 105,
+        "ram": 15
       }
-      
     }
   },
   "all_subskills": {
@@ -341,108 +329,28 @@
   },
   "mental_traits": {
     "positive": [
-      {
-        "name": "Courageux",
-        "effect": "+2 Sang-froid face au danger direct",
-        "rp": "Ne recule jamais devant le danger"
-      },
-      {
-        "name": "Analytique",
-        "effect": "+2 Analyse en situation complexe",
-        "rp": "Observe tous les détails avant d'agir"
-      },
-      {
-        "name": "Charismatique",
-        "effect": "+2 Persuasion lors de première impression",
-        "rp": "Les gens sont naturellement attirés"
-      },
-      {
-        "name": "Déterminé",
-        "effect": "+2 Concentration sur objectif principal",
-        "rp": "Rien ne peut l'arrêter une fois lancé"
-      },
-      {
-        "name": "Empathique",
-        "effect": "+2 Persuasion émotionnelle",
-        "rp": "Comprend instinctivement les émotions"
-      },
-      {
-        "name": "Loyal",
-        "effect": "+2 tous jets pour protéger un allié",
-        "rp": "Ne trahit jamais ses proches"
-      },
-      {
-        "name": "Créatif",
-        "effect": "+2 Tech pour solutions improvisées",
-        "rp": "Trouve toujours une solution alternative"
-      },
-      {
-        "name": "Vigilant",
-        "effect": "+2 Réflexes pour initiatives",
-        "rp": "Toujours sur ses gardes"
-      },
-      {
-        "name": "Diplomate",
-        "effect": "+2 Persuasion pour désamorcer conflits",
-        "rp": "Préfère parler avant de tirer"
-      },
-      {
-        "name": "Perfectionniste",
-        "effect": "+2 à une compétence choisie si temps illimité",
-        "rp": "Le travail mal fait n'existe pas"
-      }
+      { "name": "Alcoolique" },
+      { "name": "Menteur Compulsif" },
+      { "name": "Bouffon du Roi" },
+      { "name": "Collectionneur" },
+      { "name": "Drogué" },
+      { "name": "Gourmand" },
+      { "name": "Flirt" },
+      { "name": "Joueur" },
+      { "name": "Flemmard" },
+      { "name": "Bavard" }
     ],
     "negative": [
-      {
-        "name": "Paranoïaque",
-        "effect": "-2 Persuasion avec inconnus",
-        "rp": "Personne n'est digne de confiance"
-      },
-      {
-        "name": "Impulsif",
-        "effect": "-2 Concentration, +2 Réflexes 1er tour",
-        "rp": "Agit avant de réfléchir"
-      },
-      {
-        "name": "Arrogant",
-        "effect": "-2 Réseau informel",
-        "rp": "Se croit supérieur aux autres"
-      },
-      {
-        "name": "Cynique",
-        "effect": "-2 Persuasion émotionnelle",
-        "rp": "Ne croit plus en rien"
-      },
-      {
-        "name": "Imprudent",
-        "effect": "-2 Esquive en combat",
-        "rp": "Le danger est un jeu"
-      },
-      {
-        "name": "Méfiant",
-        "effect": "-2 Charisme première rencontre",
-        "rp": "Difficile de gagner sa confiance"
-      },
-      {
-        "name": "Obsédé",
-        "effect": "-2 tous jets non liés à obsession",
-        "rp": "Une idée fixe domine tout"
-      },
-      {
-        "name": "Dépendant",
-        "effect": "-2 Sang-froid sans sa substance",
-        "rp": "A besoin de sa drogue/tech/vice"
-      },
-      {
-        "name": "Vengeur",
-        "effect": "-2 Concentration si ennemi présent",
-        "rp": "La vengeance avant tout"
-      },
-      {
-        "name": "Asocial",
-        "effect": "-2 toutes interactions sociales longues",
-        "rp": "Les gens sont épuisants"
-      }
+      { "name": "Voleur" },
+      { "name": "Péteur de Feu" },
+      { "name": "Traître" },
+      { "name": "Glouton" },
+      { "name": "Paresseux" },
+      { "name": "Couard" },
+      { "name": "Obsédé Sexuel" },
+      { "name": "Sadique" },
+      { "name": "Megalomane" },
+      { "name": "Toxicomanne" }
     ]
   },
   "equipment": {

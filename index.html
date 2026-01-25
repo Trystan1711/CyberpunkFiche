@@ -757,15 +757,28 @@
 
       // Pouvoirs
       let powersHtml = '';
-      if (classData && classData.powers) {
+      if (classData && classData.powers && classData.powers.active) {
         powersHtml += `
-          <div class="power-item">
-            <div class="power-name">🛡️ Pouvoir Passif : ${classData.powers.passive.name}</div>
-            <div class="power-effect">${classData.powers.passive.effect}</div>
-          </div>
           <div class="power-item">
             <div class="power-name">⚡ Pouvoir Actif : ${classData.powers.active.name}</div>
             <div class="power-effect">${classData.powers.active.effect}</div>
+          </div>
+        `;
+      }
+
+      // Statistiques Cybernétiques
+      let cyberHtml = '';
+      if (classData && classData.cyber) {
+        cyberHtml = `
+          <div class="attributes-grid">
+            <div class="attribute-item">
+              <div class="attribute-name">Stabilité Cybernétique</div>
+              <div class="attribute-value">${classData.cyber.stabilite_cybernetique || 'N/A'}</div>
+            </div>
+            <div class="attribute-item">
+              <div class="attribute-name">RAM</div>
+              <div class="attribute-value">${classData.cyber.ram || 'N/A'}</div>
+            </div>
           </div>
         `;
       }
@@ -786,6 +799,11 @@
         <div class="class-section">
           <h3 class="class-section-title">Compétences Spécialisées</h3>
           ${skillsHtml}
+        </div>
+
+        <div class="class-section">
+          <h3 class="class-section-title">Statistiques Cybernétiques</h3>
+          ${cyberHtml}
         </div>
 
         <div class="class-section">
@@ -815,7 +833,6 @@
         div.onclick = () => selectTrait('positive', trait, div);
         div.innerHTML = `
           <div class="trait-name">${trait.name}</div>
-          <div class="trait-effect">${trait.effect}</div>
         `;
         posDiv.appendChild(div);
       });
@@ -826,7 +843,6 @@
         div.onclick = () => selectTrait('negative', trait, div);
         div.innerHTML = `
           <div class="trait-name">${trait.name}</div>
-          <div class="trait-effect">${trait.effect}</div>
         `;
         negDiv.appendChild(div);
       });
