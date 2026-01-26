@@ -34,7 +34,7 @@
         }
       },
       "cyber": {
-        "stabilite_cybernetique": 90,
+        "stabilite_cybernetique": 95,
         "ram": 12
       }
     },
@@ -70,7 +70,7 @@
         }
       },
       "cyber": {
-        "stabilite_cybernetique": 100,
+        "stabilite_cybernetique": 105,
         "ram": 5
       }
     },
@@ -146,7 +146,7 @@
         }
       },
       "cyber": {
-        "stabilite_cybernetique": 110,
+        "stabilite_cybernetique": 95,
         "ram": 20
       }
     },
@@ -297,7 +297,7 @@
         }
       },
       "cyber": {
-        "stabilite_cybernetique": 105,
+        "stabilite_cybernetique": 110,
         "ram": 15
       }
     }
