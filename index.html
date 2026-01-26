@@ -711,6 +711,121 @@
         font-size: 11px;
       }
     }
+
+    /* Image Editor Styles */
+    .image-editor-container {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .image-canvas-container {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto;
+      border: 2px solid #00ffcc;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #000;
+    }
+
+    #imageCanvas {
+      width: 100%;
+      height: 400px;
+      display: block;
+      cursor: move;
+    }
+
+    .image-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      pointer-events: none;
+    }
+
+    .crop-frame {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 300px;
+      height: 300px;
+      border: 2px dashed #ff3388;
+      border-radius: 8px;
+      box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.5);
+    }
+
+    .image-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      background: rgba(0, 255, 204, 0.1);
+      border: 1px solid #00ffcc;
+      border-radius: 5px;
+    }
+
+    .control-group label {
+      display: block;
+      text-align: center;
+      font-size: 14px;
+      color: #00ffcc;
+      margin-bottom: 10px;
+    }
+
+    .reset-btn {
+      background: #ff3388;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s;
+      margin: 0 auto;
+      display: block;
+    }
+
+    .reset-btn:hover {
+      background: #ff5599;
+      transform: scale(1.05);
+    }
+
+    /* Responsive Image Editor */
+    @media (max-width: 768px) {
+      .image-canvas-container {
+        max-width: 100%;
+      }
+
+      #imageCanvas {
+        height: 300px;
+      }
+
+      .crop-frame {
+        width: 250px;
+        height: 250px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #imageCanvas {
+        height: 250px;
+      }
+
+      .crop-frame {
+        width: 200px;
+        height: 200px;
+      }
+    }
   </style>
 </head>
   <div class="container">
@@ -812,12 +927,58 @@
     </div>
   </div>
 
+  <!-- Modal pour l'édition d'image -->
+  <div id="imageEditModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title">Ajuster l'image</h2>
+        <span class="close" onclick="closeImageEditModal()">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div class="image-editor-container">
+          <div class="image-canvas-container">
+            <canvas id="imageCanvas"></canvas>
+            <div class="image-overlay">
+              <div class="crop-frame"></div>
+            </div>
+          </div>
+          <div class="image-controls">
+            <div class="control-group">
+              <label>Utilisez la molette pour zoomer et cliquez-déplacer pour bouger l'image</label>
+            </div>
+            <div class="control-group">
+              <button class="reset-btn" onclick="resetImageEdit()">Réinitialiser</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-buttons">
+        <button class="cancel-btn" onclick="closeImageEditModal()">Annuler</button>
+        <button class="confirm-btn" onclick="confirmImageEdit()">Appliquer</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     let selectedClass = null;
     let selectedPositiveTrait = null;
     let selectedNegativeTrait = null;
     let uploadedImage = null;
     let gameData = null;
+
+    // Image Editor Variables
+    let imageEditor = {
+      canvas: null,
+      ctx: null,
+      originalImage: null,
+      currentImage: null,
+      zoom: 1,
+      offsetX: 0,
+      offsetY: 0,
+      isDragging: false,
+      dragStartX: 0,
+      dragStartY: 0
+    };
 
     // Charger les données depuis le JSON (source de vérité)
     async function loadGameData() {
@@ -1080,9 +1241,12 @@
         if (file) {
           const reader = new FileReader();
           reader.onload = function(event) {
-            uploadedImage = event.target.result;
-            document.getElementById('imagePreview').innerHTML = 
-              `<img src="${event.target.result}" class="image-preview" alt="Portrait">`;
+            const img = new Image();
+            img.onload = function() {
+              imageEditor.originalImage = img;
+              openImageEditor();
+            };
+            img.src = event.target.result;
           };
           reader.readAsDataURL(file);
         }
@@ -1136,6 +1300,156 @@ Signe distinctif : ${random(desc.signes_distinctifs)}`;
 
       localStorage.setItem('cyberpunkCharacter', JSON.stringify(character));
       window.location.href = 'fiche.html';
+    }
+
+    // Image Editor Functions
+    function openImageEditor() {
+      const modal = document.getElementById('imageEditModal');
+      modal.style.display = 'block';
+      
+      // Initialize canvas
+      imageEditor.canvas = document.getElementById('imageCanvas');
+      imageEditor.ctx = imageEditor.canvas.getContext('2d');
+      
+      // Set canvas size
+      imageEditor.canvas.width = 500;
+      imageEditor.canvas.height = 400;
+      
+      // Reset editor state
+      resetImageEdit();
+      
+      // Setup event listeners
+      setupImageEditorEvents();
+      
+      // Initial draw
+      drawImage();
+    }
+
+    function setupImageEditorEvents() {
+      const canvas = imageEditor.canvas;
+      
+      // Mouse events for dragging
+      canvas.addEventListener('mousedown', startDrag);
+      canvas.addEventListener('mousemove', drag);
+      canvas.addEventListener('mouseup', endDrag);
+      canvas.addEventListener('mouseleave', endDrag);
+      
+      // Mouse wheel for zoom
+      canvas.addEventListener('wheel', handleWheel);
+      
+      // Touch events for mobile
+      canvas.addEventListener('touchstart', handleTouch);
+      canvas.addEventListener('touchmove', handleTouch);
+      canvas.addEventListener('touchend', endDrag);
+    }
+
+    function startDrag(e) {
+      imageEditor.isDragging = true;
+      imageEditor.dragStartX = e.clientX - imageEditor.offsetX;
+      imageEditor.dragStartY = e.clientY - imageEditor.offsetY;
+      e.preventDefault();
+    }
+
+    function drag(e) {
+      if (!imageEditor.isDragging) return;
+      
+      imageEditor.offsetX = e.clientX - imageEditor.dragStartX;
+      imageEditor.offsetY = e.clientY - imageEditor.dragStartY;
+      drawImage();
+      e.preventDefault();
+    }
+
+    function endDrag() {
+      imageEditor.isDragging = false;
+    }
+
+    function handleTouch(e) {
+      const touch = e.touches[0];
+      const mouseEvent = new MouseEvent(e.type === 'touchstart' ? 'mousedown' : 
+                                         e.type === 'touchmove' ? 'mousemove' : 'mouseup', {
+        clientX: touch.clientX,
+        clientY: touch.clientY
+      });
+      imageEditor.canvas.dispatchEvent(mouseEvent);
+      e.preventDefault();
+    }
+
+    function handleWheel(e) {
+      e.preventDefault();
+      
+      // Calculate zoom delta
+      const delta = e.deltaY > 0 ? -0.1 : 0.1;
+      const newZoom = Math.max(0.5, Math.min(3, imageEditor.zoom + delta));
+      
+      // Calculate zoom center (mouse position)
+      const rect = imageEditor.canvas.getBoundingClientRect();
+      const mouseX = e.clientX - rect.left;
+      const mouseY = e.clientY - rect.top;
+      
+      // Adjust offset to zoom from mouse position
+      const zoomRatio = newZoom / imageEditor.zoom;
+      imageEditor.offsetX = mouseX - (mouseX - imageEditor.offsetX) * zoomRatio;
+      imageEditor.offsetY = mouseY - (mouseY - imageEditor.offsetY) * zoomRatio;
+      
+      imageEditor.zoom = newZoom;
+      drawImage();
+    }
+
+    function drawImage() {
+      const ctx = imageEditor.ctx;
+      const canvas = imageEditor.canvas;
+      const img = imageEditor.originalImage;
+      
+      // Clear canvas
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      // Calculate scaled dimensions
+      const scaledWidth = img.width * imageEditor.zoom;
+      const scaledHeight = img.height * imageEditor.zoom;
+      
+      // Calculate position to center the image with offset
+      const x = (canvas.width - scaledWidth) / 2 + imageEditor.offsetX;
+      const y = (canvas.height - scaledHeight) / 2 + imageEditor.offsetY;
+      
+      // Draw image
+      ctx.drawImage(img, x, y, scaledWidth, scaledHeight);
+    }
+
+    function resetImageEdit() {
+      imageEditor.zoom = 1;
+      imageEditor.offsetX = 0;
+      imageEditor.offsetY = 0;
+      drawImage();
+    }
+
+    function closeImageEditModal() {
+      document.getElementById('imageEditModal').style.display = 'none';
+    }
+
+    function confirmImageEdit() {
+      // Create a temporary canvas to crop the image
+      const tempCanvas = document.createElement('canvas');
+      const tempCtx = tempCanvas.getContext('2d');
+      tempCanvas.width = 300;
+      tempCanvas.height = 300;
+      
+      // Calculate the center area to crop
+      const sourceCanvas = imageEditor.canvas;
+      const sourceX = (sourceCanvas.width - 300) / 2;
+      const sourceY = (sourceCanvas.height - 300) / 2;
+      
+      // Copy the center area
+      tempCtx.drawImage(sourceCanvas, sourceX, sourceY, 300, 300, 0, 0, 300, 300);
+      
+      // Convert to data URL
+      uploadedImage = tempCanvas.toDataURL('image/jpeg', 0.9);
+      
+      // Update preview
+      document.getElementById('imagePreview').innerHTML = 
+        `<img src="${uploadedImage}" class="image-preview" alt="Portrait">`;
+      
+      // Close modal
+      closeImageEditModal();
     }
   </script>
 </body>
