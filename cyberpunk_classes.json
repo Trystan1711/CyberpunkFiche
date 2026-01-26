@@ -329,28 +329,26 @@
   },
   "mental_traits": {
     "positive": [
-      { "name": "Alcoolique" },
-      { "name": "Menteur Compulsif" },
-      { "name": "Bouffon du Roi" },
+      { "name": "Inteligent" },
+      { "name": "Mytho" },
+      { "name": "Marant" },
       { "name": "Collectionneur" },
-      { "name": "Drogué" },
+      { "name": "Courageux" },
       { "name": "Gourmand" },
-      { "name": "Flirt" },
       { "name": "Joueur" },
       { "name": "Flemmard" },
-      { "name": "Bavard" }
+      { "name": "Determiné" }
     ],
     "negative": [
-      { "name": "Voleur" },
-      { "name": "Péteur de Feu" },
-      { "name": "Traître" },
-      { "name": "Glouton" },
+      { "name": "Cleptomane" },
+      { "name": "Colerique" },
+      { "name": "Alcoolique" },
       { "name": "Paresseux" },
-      { "name": "Couard" },
-      { "name": "Obsédé Sexuel" },
+      { "name": "Peureux" },
+      { "name": "Drogué" },
       { "name": "Sadique" },
       { "name": "Megalomane" },
-      { "name": "Toxicomanne" }
+      { "name": "Avare" }
     ]
   },
   "equipment": {

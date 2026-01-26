@@ -193,10 +193,12 @@
     }
 
     .image-preview {
-      max-width: 200px;
-      max-height: 200px;
+      width: 220px;
+      aspect-ratio: 1 / 1;
+      height: auto;
       margin: 10px auto;
       border: 2px solid #00ffcc;
+      overflow: hidden;
     }
 
     .image-preview img {
@@ -575,12 +577,9 @@
       }
 
       .image-preview {
-        max-width: 100%;
-        max-height: 200px;
-        width: 100%;
-        height: 200px;
-        object-fit: cover;
-        object-position: center center;
+        width: min(80vw, 320px);
+        aspect-ratio: 1 / 1;
+        height: auto;
       }
     }
 
@@ -645,12 +644,9 @@
       }
 
       .image-preview {
-        max-width: 100%;
-        max-height: 150px;
-        width: 100%;
-        height: 150px;
-        object-fit: cover;
-        object-position: center center;
+        width: min(90vw, 280px);
+        aspect-ratio: 1 / 1;
+        height: auto;
       }
     }
 
@@ -866,7 +862,7 @@
     <div class="section">
       <div class="section-title">Portrait du Personnage</div>
       <div class="image-upload-zone" onclick="document.getElementById('imageInput').click()">
-        <div id="imagePreview">
+        <div id="imagePreview" class="image-preview">
           <p>📷 Cliquez pour importer une image</p>
           <p style="font-size: 12px; color: #666; margin-top: 10px;">Format : JPG, PNG (optionnel)</p>
         </div>
@@ -1314,9 +1310,10 @@ Signe distinctif : ${random(desc.signes_distinctifs)}`;
       imageEditor.canvas = document.getElementById('imageCanvas');
       imageEditor.ctx = imageEditor.canvas.getContext('2d');
       
-      // Set canvas size
-      imageEditor.canvas.width = 500;
-      imageEditor.canvas.height = 400;
+      // Set canvas size to match rendered CSS size for consistent coordinates
+      const canvasRect = imageEditor.canvas.getBoundingClientRect();
+      imageEditor.canvas.width = Math.round(canvasRect.width);
+      imageEditor.canvas.height = Math.round(canvasRect.height);
       
       // Reset editor state
       resetImageEdit();
@@ -1358,6 +1355,7 @@ Signe distinctif : ${random(desc.signes_distinctifs)}`;
       
       imageEditor.offsetX = e.clientX - imageEditor.dragStartX;
       imageEditor.offsetY = e.clientY - imageEditor.dragStartY;
+      clampOffsets();
       drawImage();
       e.preventDefault();
     }
@@ -1395,7 +1393,9 @@ Signe distinctif : ${random(desc.signes_distinctifs)}`;
           const centerY = (touch1.clientY + touch2.clientY) / 2;
           
           // Apply zoom
-          const newZoom = Math.max(0.5, Math.min(3, imageEditor.zoom * scale));
+          const crop = getCropSize();
+          const minZoom = Math.max(crop / imageEditor.originalImage.width, crop / imageEditor.originalImage.height);
+          const newZoom = Math.max(minZoom, Math.min(3, imageEditor.zoom * scale));
           const zoomRatio = newZoom / imageEditor.zoom;
           
           // Adjust offset to zoom from touch center
@@ -1409,6 +1409,7 @@ Signe distinctif : ${random(desc.signes_distinctifs)}`;
           imageEditor.zoom = newZoom;
           imageEditor.lastTouchDistance = currentDistance;
           
+          clampOffsets();
           drawImage();
         }
       }
@@ -1425,7 +1426,9 @@ Signe distinctif : ${random(desc.signes_distinctifs)}`;
       
       // Calculate zoom delta
       const delta = e.deltaY > 0 ? -0.1 : 0.1;
-      const newZoom = Math.max(0.5, Math.min(3, imageEditor.zoom + delta));
+      const crop = getCropSize();
+      const minZoom = Math.max(crop / imageEditor.originalImage.width, crop / imageEditor.originalImage.height);
+      const newZoom = Math.max(minZoom, Math.min(3, imageEditor.zoom + delta));
       
       // Calculate zoom center (mouse position)
       const rect = imageEditor.canvas.getBoundingClientRect();
@@ -1438,6 +1441,7 @@ Signe distinctif : ${random(desc.signes_distinctifs)}`;
       imageEditor.offsetY = mouseY - (mouseY - imageEditor.offsetY) * zoomRatio;
       
       imageEditor.zoom = newZoom;
+      clampOffsets();
       drawImage();
     }
 
@@ -1461,10 +1465,43 @@ Signe distinctif : ${random(desc.signes_distinctifs)}`;
       ctx.drawImage(img, x, y, scaledWidth, scaledHeight);
     }
 
+    function getCropSize() {
+      const frame = document.querySelector('#imageEditModal .crop-frame');
+      if (!frame) return 300;
+      const rect = frame.getBoundingClientRect();
+      return Math.round(rect.width);
+    }
+
+    function clampOffsets() {
+      const canvas = imageEditor.canvas;
+      const crop = getCropSize();
+      const img = imageEditor.originalImage;
+      const scaledWidth = img.width * imageEditor.zoom;
+      const scaledHeight = img.height * imageEditor.zoom;
+      const cropLeft = (canvas.width - crop) / 2;
+      const cropTop = (canvas.height - crop) / 2;
+      const baseX = (canvas.width - scaledWidth) / 2;
+      const baseY = (canvas.height - scaledHeight) / 2;
+      const xMin = cropLeft + crop - scaledWidth; // x + scaledWidth >= cropLeft + crop
+      const xMax = cropLeft;                      // x <= cropLeft
+      const yMin = cropTop + crop - scaledHeight; // y + scaledHeight >= cropTop + crop
+      const yMax = cropTop;                       // y <= cropTop
+      const offMinX = xMin - baseX;
+      const offMaxX = xMax - baseX;
+      const offMinY = yMin - baseY;
+      const offMaxY = yMax - baseY;
+      imageEditor.offsetX = Math.min(offMaxX, Math.max(offMinX, imageEditor.offsetX));
+      imageEditor.offsetY = Math.min(offMaxY, Math.max(offMinY, imageEditor.offsetY));
+    }
+
     function resetImageEdit() {
-      imageEditor.zoom = 1;
+      const img = imageEditor.originalImage;
+      const crop = getCropSize();
+      // Minimal zoom so the image fully covers the crop square
+      imageEditor.zoom = Math.max(crop / img.width, crop / img.height);
       imageEditor.offsetX = 0;
       imageEditor.offsetY = 0;
+      clampOffsets();
       drawImage();
     }
 
@@ -1481,18 +1518,19 @@ Signe distinctif : ${random(desc.signes_distinctifs)}`;
       
       // Calculate the center area to crop
       const sourceCanvas = imageEditor.canvas;
-      const sourceX = (sourceCanvas.width - 300) / 2;
-      const sourceY = (sourceCanvas.height - 300) / 2;
+      const crop = getCropSize();
+      const sourceX = (sourceCanvas.width - crop) / 2;
+      const sourceY = (sourceCanvas.height - crop) / 2;
       
       // Copy the center area
-      tempCtx.drawImage(sourceCanvas, sourceX, sourceY, 300, 300, 0, 0, 300, 300);
+      tempCtx.drawImage(sourceCanvas, sourceX, sourceY, crop, crop, 0, 0, 300, 300);
       
       // Convert to data URL
       uploadedImage = tempCanvas.toDataURL('image/jpeg', 0.9);
       
       // Update preview
       document.getElementById('imagePreview').innerHTML = 
-        `<img src="${uploadedImage}" class="image-preview" alt="Portrait">`;
+        `<img src="${uploadedImage}" alt="Portrait">`;
       
       // Close modal
       closeImageEditModal();
