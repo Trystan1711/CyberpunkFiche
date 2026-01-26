@@ -944,7 +944,8 @@
           </div>
           <div class="image-controls">
             <div class="control-group">
-              <label>Utilisez la molette pour zoomer et cliquez-déplacer pour bouger l'image</label>
+              <label>Desktop: Molette pour zoomer, cliquez-déplacer pour bouger</label>
+              <label>Mobile: Pincez pour zoomer, touchez-déplacez pour bouger</label>
             </div>
             <div class="control-group">
               <button class="reset-btn" onclick="resetImageEdit()">Réinitialiser</button>
@@ -977,7 +978,9 @@
       offsetY: 0,
       isDragging: false,
       dragStartX: 0,
-      dragStartY: 0
+      dragStartY: 0,
+      lastTouchDistance: 0,
+      isPinching: false
     };
 
     // Charger les données depuis le JSON (source de vérité)
@@ -1361,17 +1364,60 @@ Signe distinctif : ${random(desc.signes_distinctifs)}`;
 
     function endDrag() {
       imageEditor.isDragging = false;
+      imageEditor.isPinching = false;
     }
 
     function handleTouch(e) {
-      const touch = e.touches[0];
-      const mouseEvent = new MouseEvent(e.type === 'touchstart' ? 'mousedown' : 
-                                         e.type === 'touchmove' ? 'mousemove' : 'mouseup', {
-        clientX: touch.clientX,
-        clientY: touch.clientY
-      });
-      imageEditor.canvas.dispatchEvent(mouseEvent);
       e.preventDefault();
+      
+      if (e.touches.length === 1) {
+        // Single touch - dragging
+        const touch = e.touches[0];
+        const mouseEvent = new MouseEvent(e.type === 'touchstart' ? 'mousedown' : 
+                                           e.type === 'touchmove' ? 'mousemove' : 'mouseup', {
+          clientX: touch.clientX,
+          clientY: touch.clientY
+        });
+        imageEditor.canvas.dispatchEvent(mouseEvent);
+      } else if (e.touches.length === 2) {
+        // Two touches - pinch to zoom
+        if (e.type === 'touchstart') {
+          imageEditor.isPinching = true;
+          imageEditor.lastTouchDistance = getTouchDistance(e.touches);
+        } else if (e.type === 'touchmove' && imageEditor.isPinching) {
+          const currentDistance = getTouchDistance(e.touches);
+          const scale = currentDistance / imageEditor.lastTouchDistance;
+          
+          // Calculate zoom center (middle of the two touches)
+          const touch1 = e.touches[0];
+          const touch2 = e.touches[1];
+          const centerX = (touch1.clientX + touch2.clientX) / 2;
+          const centerY = (touch1.clientY + touch2.clientY) / 2;
+          
+          // Apply zoom
+          const newZoom = Math.max(0.5, Math.min(3, imageEditor.zoom * scale));
+          const zoomRatio = newZoom / imageEditor.zoom;
+          
+          // Adjust offset to zoom from touch center
+          const rect = imageEditor.canvas.getBoundingClientRect();
+          const canvasX = centerX - rect.left;
+          const canvasY = centerY - rect.top;
+          
+          imageEditor.offsetX = canvasX - (canvasX - imageEditor.offsetX) * zoomRatio;
+          imageEditor.offsetY = canvasY - (canvasY - imageEditor.offsetY) * zoomRatio;
+          
+          imageEditor.zoom = newZoom;
+          imageEditor.lastTouchDistance = currentDistance;
+          
+          drawImage();
+        }
+      }
+    }
+
+    function getTouchDistance(touches) {
+      const dx = touches[0].clientX - touches[1].clientX;
+      const dy = touches[0].clientY - touches[1].clientY;
+      return Math.sqrt(dx * dx + dy * dy);
     }
 
     function handleWheel(e) {
