@@ -766,6 +766,293 @@
       height: 5px;
       border-bottom: 1px dotted #ccc;
     }
+
+    /* Responsive Design pour la fiche */
+    @media (max-width: 768px) {
+      body {
+        padding: 5px;
+      }
+
+      .container {
+        padding: 10px;
+        border-width: 2px;
+      }
+
+      h1 {
+        font-size: 24px;
+        letter-spacing: 2px;
+      }
+
+      .top-section {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .identity-section {
+        min-width: 100%;
+      }
+
+      .image-upload {
+        text-align: center;
+        margin-top: 20px;
+      }
+
+      .image-preview {
+        max-width: 100%;
+        max-height: 200px;
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        object-position: center center;
+      }
+
+      .main-content {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .left-column,
+      .right-column {
+        min-width: 100%;
+      }
+
+      .section-title {
+        font-size: 16px;
+      }
+
+      .field {
+        margin-bottom: 10px;
+      }
+
+      .field label {
+        font-size: 12px;
+      }
+
+      .field-value {
+        font-size: 14px;
+        padding: 5px;
+      }
+
+      .attribute-box {
+        padding: 10px;
+        margin-bottom: 10px;
+      }
+
+      .attribute-name {
+        font-size: 14px;
+      }
+
+      .attribute-value {
+        font-size: 16px;
+        padding: 5px;
+      }
+
+      .skill-item {
+        padding: 5px;
+      }
+
+      .skill-name {
+        font-size: 12px;
+      }
+
+      .skill-value {
+        font-size: 12px;
+        padding: 3px;
+      }
+
+      .trait-display {
+        padding: 10px;
+        margin-bottom: 10px;
+      }
+
+      .trait-title {
+        font-size: 14px;
+      }
+
+      .trait-text {
+        font-size: 12px;
+      }
+
+      .export-section {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .export-btn,
+      .back-btn {
+        width: 100%;
+        padding: 12px;
+        font-size: 14px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 8px;
+      }
+
+      h1 {
+        font-size: 20px;
+        letter-spacing: 1px;
+      }
+
+      .section-title {
+        font-size: 14px;
+      }
+
+      .field label {
+        font-size: 11px;
+      }
+
+      .field-value {
+        font-size: 13px;
+        padding: 4px;
+      }
+
+      .attribute-box {
+        padding: 8px;
+      }
+
+      .attribute-name {
+        font-size: 13px;
+      }
+
+      .attribute-value {
+        font-size: 15px;
+        padding: 4px;
+      }
+
+      .skill-name {
+        font-size: 11px;
+      }
+
+      .skill-value {
+        font-size: 11px;
+        padding: 2px;
+      }
+
+      .trait-display {
+        padding: 8px;
+      }
+
+      .trait-title {
+        font-size: 13px;
+      }
+
+      .trait-text {
+        font-size: 11px;
+      }
+
+      .export-btn,
+      .back-btn {
+        font-size: 13px;
+        padding: 10px;
+      }
+
+      .image-preview {
+        max-width: 100%;
+        max-height: 150px;
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        object-position: center center;
+      }
+    }
+
+    /* Modal Responsive pour fiche */
+    @media (max-width: 768px) {
+      .modal-content {
+        width: 95%;
+        max-width: none;
+        margin: 10px;
+        padding: 15px;
+      }
+
+      .modal-header {
+        padding: 15px;
+      }
+
+      .modal-title {
+        font-size: 18px;
+      }
+
+      .modal-body {
+        padding: 15px;
+      }
+
+      .class-image img {
+        max-width: 100%;
+        height: 150px;
+        object-fit: cover;
+        object-position: center center;
+      }
+
+      .attributes-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .skills-list {
+        grid-template-columns: 1fr;
+      }
+
+      .skill-item {
+        padding: 8px;
+      }
+
+      .skill-name {
+        font-size: 12px;
+      }
+
+      .skill-value {
+        font-size: 12px;
+      }
+
+      .power-item {
+        padding: 10px;
+      }
+
+      .power-name {
+        font-size: 14px;
+      }
+
+      .power-effect {
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .modal-content {
+        width: 98%;
+        margin: 5px;
+        padding: 10px;
+      }
+
+      .modal-title {
+        font-size: 16px;
+      }
+
+      .attributes-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .skill-item {
+        padding: 6px;
+      }
+
+      .skill-name,
+      .skill-value {
+        font-size: 11px;
+      }
+
+      .power-name {
+        font-size: 13px;
+      }
+
+      .power-effect {
+        font-size: 11px;
+      }
+    }
   </style>
 </head>
 <body>
