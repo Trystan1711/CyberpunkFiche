@@ -1178,7 +1178,7 @@
 
     <div class="export-section">
       <button class="back-btn" onclick="goBack()">◄ Nouvelle Création</button>
-      <button class="export-btn" onclick="exportToPDF()">▼ Exporter en PDF ▼</button>
+      <button class="export-btn" onclick="simpleExportToPDF()">▼ Exporter en PDF ▼</button>
     </div>
   </div>
 
@@ -1770,6 +1770,468 @@
       document.body.classList.remove('pdf-print-mode');
       
       const filename = `${window.currentCharacter.prenom}_${window.currentCharacter.nom}_Cyberpunk.pdf`;
+      pdf.save(filename);
+    }
+
+    // Export PDF style cyberpunk blanc élégant et lisible
+    function simpleExportToPDF() {
+      const { jsPDF } = window.jspdf;
+      const c = window.currentCharacter || {};
+      const cls = window.currentClassData || {};
+      const attrs = cls.attributes || {};
+      const subskills = cls.subskills || {};
+      
+      // Récupérer toutes les sous-compétences depuis les données globales
+      const allSubskillsData = allSubskills || {
+        "Réflexes": ["Arme à feu", "Vélocité", "Réaction"],
+        "Force": ["Arme de mêlée", "Athlétisme", "Résistance"],
+        "Sang-froid": ["Concentration", "Discrétion", "Résistance_cyberattack"],
+        "Technique": ["Cyberware", "Ingénierie", "Véhicule"],
+        "Intelligence": ["Piratage", "Analyse", "Médecine"],
+        "Charisme": ["Intimidation", "Persuasion", "Réseau"]
+      };
+
+      const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      const W = 210, H = 297, M = 12;
+
+      // Fond blanc pur
+      pdf.setFillColor(255, 255, 255);
+      pdf.rect(0, 0, W, H, 'F');
+
+      // Bordure principale élégante
+      pdf.setDrawColor(40, 40, 40);
+      pdf.setLineWidth(1.5);
+      pdf.rect(M - 3, M - 3, W - 2 * M + 6, H - 2 * M + 6);
+      
+      // Bordure intérieure fine
+      pdf.setDrawColor(120, 120, 120);
+      pdf.setLineWidth(0.3);
+      pdf.rect(M - 1, M - 1, W - 2 * M + 2, H - 2 * M + 2);
+
+      let y = M + 8;
+
+      // ============ HEADER CYBERPUNK ============
+      pdf.setFontSize(18);
+      pdf.setTextColor(30, 30, 30);
+      pdf.setFont('helvetica', 'bold');
+      pdf.text('CYBERPUNK CHARACTER SHEET', W / 2, y, { align: 'center' });
+      
+      // Lignes décoratives sous le titre
+      pdf.setDrawColor(80, 80, 80);
+      pdf.setLineWidth(0.8);
+      pdf.line(M + 15, y + 3, W - M - 15, y + 3);
+      pdf.setDrawColor(180, 180, 180);
+      pdf.setLineWidth(0.3);
+      pdf.line(M + 15, y + 4, W - M - 15, y + 4);
+      y += 12;
+
+      // ============ SECTION IDENTITÉ ============
+      pdf.setFontSize(12);
+      pdf.setTextColor(40, 40, 40);
+      pdf.setFont('helvetica', 'bold');
+      pdf.text('IDENTITÉ', M + 2, y);
+      
+      pdf.setDrawColor(120, 120, 120);
+      pdf.setLineWidth(0.5);
+      pdf.line(M + 2, y + 1, M + 25, y + 1);
+      y += 8;
+
+      // Layout 3 colonnes : Gauche | Portrait | Droite
+      const colW = 55;
+      const portraitSize = 40; // Réduit de 48 à 40
+      const leftX = M + 3;
+      const centerX = W / 2 - portraitSize / 2;
+      const rightX = W - M - colW - 3;
+      const startY = y;
+
+      // COLONNE GAUCHE
+      let yLeft = startY;
+      pdf.setFontSize(9);
+      pdf.setFont('helvetica', 'bold');
+      pdf.setTextColor(60, 60, 60);
+      
+      const leftFields = [
+        { label: 'PRÉNOM', value: c.prenom || '' },
+        { label: 'ÂGE', value: c.age || '' },
+        { label: 'NATIONALITÉ', value: c.nationalite || '' }
+      ];
+
+      leftFields.forEach(field => {
+        pdf.text(field.label, leftX, yLeft);
+        pdf.setFont('helvetica', 'normal');
+        pdf.setTextColor(30, 30, 30);
+        pdf.setFontSize(10);
+        pdf.text(field.value, leftX + 25, yLeft);
+        yLeft += 7;
+        pdf.setFont('helvetica', 'bold');
+        pdf.setTextColor(60, 60, 60);
+        pdf.setFontSize(9);
+      });
+
+      // PORTRAIT CENTRAL avec cadre élégant
+      if (c.image) {
+        try {
+          const type = c.image.startsWith('data:image/png') ? 'PNG' : 'JPEG';
+          pdf.setDrawColor(80, 80, 80);
+          pdf.setLineWidth(1.2);
+          pdf.rect(centerX - 1, startY - 1, portraitSize + 2, portraitSize + 2);
+          pdf.setDrawColor(200, 200, 200);
+          pdf.setLineWidth(0.3);
+          pdf.rect(centerX - 2, startY - 2, portraitSize + 4, portraitSize + 4);
+          pdf.addImage(c.image, type, centerX, startY, portraitSize, portraitSize);
+        } catch (e) { }
+      } else {
+        pdf.setDrawColor(80, 80, 80);
+        pdf.setLineWidth(1.2);
+        pdf.rect(centerX, startY, portraitSize, portraitSize);
+        pdf.setFontSize(9);
+        pdf.setTextColor(120, 120, 120);
+        pdf.text('PORTRAIT', centerX + portraitSize / 2, startY + portraitSize / 2, { align: 'center' });
+      }
+
+      // COLONNE DROITE
+      let yRight = startY;
+      const rightFields = [
+        { label: 'NOM', value: c.nom || '' },
+        { label: 'CLASSE', value: cls.label || '' },
+        { label: 'GENRE', value: c.genre || '' }
+      ];
+
+      pdf.setFontSize(9);
+      pdf.setFont('helvetica', 'bold');
+      pdf.setTextColor(60, 60, 60);
+
+      rightFields.forEach(field => {
+        pdf.text(field.label, rightX, yRight);
+        pdf.setFont('helvetica', 'normal');
+        pdf.setTextColor(30, 30, 30);
+        pdf.setFontSize(10);
+        pdf.text(field.value, rightX + 20, yRight);
+        yRight += 7;
+        pdf.setFont('helvetica', 'bold');
+        pdf.setTextColor(60, 60, 60);
+        pdf.setFontSize(9);
+      });
+
+      y = Math.max(yLeft, yRight, startY + portraitSize) + 8; // Réduit de 10 à 8
+
+      // ============ SECTION ATTRIBUTS & COMPÉTENCES ============
+      pdf.setFontSize(12);
+      pdf.setTextColor(40, 40, 40);
+      pdf.setFont('helvetica', 'bold');
+      pdf.text('ATTRIBUTS & COMPÉTENCES', M + 2, y);
+      
+      pdf.setDrawColor(120, 120, 120);
+      pdf.setLineWidth(0.5);
+      pdf.line(M + 2, y + 1, M + 65, y + 1);
+      y += 8; // Réduit de 10 à 8
+
+      // Layout 2 colonnes pour les attributs
+      const attrOrder = ['Réflexes', 'Technique', 'Intelligence', 'Sang-froid', 'Charisme', 'Force'];
+      const leftAttrs = attrOrder.slice(0, 3);
+      const rightAttrs = attrOrder.slice(3);
+
+      const col1X = M + 3;
+      const col2X = W / 2 + 3;
+      const boxW = 88;
+      const boxH = 38; // Réduit de 40 à 38
+
+      let yCol1 = y;
+      let yCol2 = y;
+
+      // Fonction pour dessiner un attribut avec TOUTES ses sous-compétences
+      const drawAttributeBox = (attrName, x, yStart) => {
+        const attrValue = attrs[attrName] || '';
+        
+        // Cadre élégant
+        pdf.setDrawColor(100, 100, 100);
+        pdf.setLineWidth(0.8);
+        pdf.rect(x, yStart, boxW, boxH);
+        
+        // Fond gris très léger
+        pdf.setFillColor(248, 248, 248);
+        pdf.rect(x, yStart, boxW, boxH, 'F');
+        pdf.setDrawColor(100, 100, 100);
+        pdf.setLineWidth(0.8);
+        pdf.rect(x, yStart, boxW, boxH);
+        
+        // Bordure intérieure fine
+        pdf.setDrawColor(200, 200, 200);
+        pdf.setLineWidth(0.3);
+        pdf.rect(x + 0.5, yStart + 0.5, boxW - 1, boxH - 1);
+
+        // Nom attribut
+        pdf.setFontSize(10);
+        pdf.setFont('helvetica', 'bold');
+        pdf.setTextColor(40, 40, 40);
+        pdf.text(attrName.toUpperCase(), x + boxW / 2, yStart + 5, { align: 'center' });
+
+        // Valeur dans un cercle élégant
+        const circleR = 7;
+        const circleX = x + boxW / 2;
+        const circleY = yStart + 14;
+        
+        // Ombre du cercle
+        pdf.setFillColor(220, 220, 220);
+        pdf.circle(circleX + 0.3, circleY + 0.3, circleR, 'F');
+        
+        // Cercle principal
+        pdf.setDrawColor(80, 80, 80);
+        pdf.setLineWidth(1);
+        pdf.circle(circleX, circleY, circleR);
+        pdf.setFillColor(255, 255, 255);
+        pdf.circle(circleX, circleY, circleR, 'F');
+        pdf.setDrawColor(80, 80, 80);
+        pdf.circle(circleX, circleY, circleR);
+        
+        // Valeur
+        pdf.setFontSize(13);
+        pdf.setFont('helvetica', 'bold');
+        pdf.setTextColor(30, 30, 30);
+        pdf.text(String(attrValue), circleX, circleY + 1.5, { align: 'center' });
+
+        // TOUTES les sous-compétences de cet attribut (avec ou sans valeur)
+        const possibleSkills = allSubskillsData[attrName] || [];
+        const attrSkills = subskills[attrName] || {};
+        
+        pdf.setFontSize(8);
+        pdf.setFont('helvetica', 'normal');
+        let ySkill = yStart + 23; // Réduit de 25 à 23
+        
+        // Afficher TOUTES les sous-compétences possibles
+        possibleSkills.forEach(skillName => {
+          const skillValue = attrSkills[skillName] || '';
+          
+          // Nom de la compétence
+          pdf.setTextColor(60, 60, 60);
+          pdf.text(skillName, x + 3, ySkill);
+          
+          // Valeur ou vide
+          pdf.setFont('helvetica', 'bold');
+          pdf.setTextColor(30, 30, 30);
+          const displayValue = skillValue ? String(skillValue) : '—';
+          pdf.text(displayValue, x + boxW - 5, ySkill, { align: 'right' });
+          
+          ySkill += 3.5; // Réduit de 4 à 3.5
+          pdf.setFont('helvetica', 'normal');
+        });
+
+        return yStart + boxH + 3; // Réduit de 4 à 3
+      };
+
+      // Dessiner colonne gauche
+      leftAttrs.forEach(attr => {
+        yCol1 = drawAttributeBox(attr, col1X, yCol1);
+      });
+
+      // Dessiner colonne droite
+      rightAttrs.forEach(attr => {
+        yCol2 = drawAttributeBox(attr, col2X, yCol2);
+      });
+
+      y = Math.max(yCol1, yCol2) + 6; // Réduit de 8 à 6
+
+      // ============ SECTION TALENTS ============
+      pdf.setFontSize(11);
+      pdf.setTextColor(40, 40, 40);
+      pdf.setFont('helvetica', 'bold');
+      pdf.text('TRAITS DE PERSONNALITÉ', M + 2, y);
+      
+      pdf.setDrawColor(120, 120, 120);
+      pdf.setLineWidth(0.5);
+      pdf.line(M + 2, y + 1, M + 55, y + 1);
+      y += 6;
+
+      // Traits sur une ligne
+      const trait1X = M + 3;
+      const trait2X = W / 2 + 3;
+      const traitW = 88;
+      const traitH = 16;
+
+      // Trait positif
+      pdf.setFillColor(250, 255, 250);
+      pdf.rect(trait1X, y, traitW, traitH, 'F');
+      pdf.setDrawColor(100, 180, 100);
+      pdf.setLineWidth(1);
+      pdf.rect(trait1X, y, traitW, traitH);
+      pdf.setDrawColor(200, 220, 200);
+      pdf.setLineWidth(0.3);
+      pdf.rect(trait1X + 0.5, y + 0.5, traitW - 1, traitH - 1);
+      
+      pdf.setFontSize(9);
+      pdf.setFont('helvetica', 'bold');
+      pdf.setTextColor(50, 120, 50);
+      pdf.text(`✓ ${c.positiveTrait?.name || 'Trait Positif'}`, trait1X + 3, y + 5);
+      pdf.setFont('helvetica', 'normal');
+      pdf.setTextColor(60, 60, 60);
+      pdf.setFontSize(7);
+      const posEffect = c.positiveTrait?.effect || '';
+      pdf.text(pdf.splitTextToSize(posEffect, traitW - 6), trait1X + 3, y + 9);
+
+      // Trait négatif
+      pdf.setFillColor(255, 250, 250);
+      pdf.rect(trait2X, y, traitW, traitH, 'F');
+      pdf.setDrawColor(180, 100, 100);
+      pdf.setLineWidth(1);
+      pdf.rect(trait2X, y, traitW, traitH);
+      pdf.setDrawColor(220, 200, 200);
+      pdf.setLineWidth(0.3);
+      pdf.rect(trait2X + 0.5, y + 0.5, traitW - 1, traitH - 1);
+      
+      pdf.setFontSize(9);
+      pdf.setFont('helvetica', 'bold');
+      pdf.setTextColor(120, 50, 50);
+      pdf.text(`✗ ${c.negativeTrait?.name || 'Trait Négatif'}`, trait2X + 3, y + 5);
+      pdf.setFont('helvetica', 'normal');
+      pdf.setTextColor(60, 60, 60);
+      pdf.setFontSize(7);
+      const negEffect = c.negativeTrait?.effect || '';
+      pdf.text(pdf.splitTextToSize(negEffect, traitW - 6), trait2X + 3, y + 9);
+
+      y += traitH + 8;
+
+      // ============ STATS CYBER ============
+      // Debug: vérifier si les données cyber existent
+      console.log('Classe data:', cls);
+      console.log('Cyber stats:', cls.cyber);
+      
+      if (cls && cls.cyber) {
+        pdf.setFontSize(11);
+        pdf.setTextColor(40, 40, 40);
+        pdf.setFont('helvetica', 'bold');
+        pdf.text('STATS CYBERNÉTIQUES', M + 2, y);
+        
+        pdf.setDrawColor(120, 120, 120);
+        pdf.setLineWidth(0.5);
+        pdf.line(M + 2, y + 1, M + 50, y + 1);
+        y += 6;
+
+        const statW = 45;
+        const statH = 16;
+        const spacing = 6;
+        
+        // Stabilité
+        pdf.setFillColor(248, 248, 248);
+        pdf.rect(M + 3, y, statW, statH, 'F');
+        pdf.setDrawColor(100, 100, 100);
+        pdf.setLineWidth(1);
+        pdf.rect(M + 3, y, statW, statH);
+        pdf.setDrawColor(200, 200, 200);
+        pdf.setLineWidth(0.3);
+        pdf.rect(M + 3.5, y + 0.5, statW - 1, statH - 1);
+        
+        pdf.setFontSize(8);
+        pdf.setFont('helvetica', 'bold');
+        pdf.setTextColor(60, 60, 60);
+        pdf.text('Stabilité Cyber', M + 4, y + 6);
+        pdf.setFontSize(12);
+        pdf.setTextColor(30, 30, 30);
+        const stabilite = cls.cyber.stabilite_cybernetique || cls.cyber.stabilite || '';
+        pdf.text(String(stabilite), M + 4, y + 12);
+
+        // RAM
+        pdf.setFillColor(248, 248, 248);
+        pdf.rect(M + 3 + statW + spacing, y, statW, statH, 'F');
+        pdf.setDrawColor(100, 100, 100);
+        pdf.setLineWidth(1);
+        pdf.rect(M + 3 + statW + spacing, y, statW, statH);
+        pdf.setDrawColor(200, 200, 200);
+        pdf.setLineWidth(0.3);
+        pdf.rect(M + 3.5 + statW + spacing, y + 0.5, statW - 1, statH - 1);
+        
+        pdf.setFontSize(8);
+        pdf.setFont('helvetica', 'bold');
+        pdf.setTextColor(60, 60, 60);
+        pdf.text('RAM', M + 7 + statW + spacing, y + 6);
+        pdf.setFontSize(12);
+        pdf.setTextColor(30, 30, 30);
+        const ram = cls.cyber.ram || '';
+        pdf.text(String(ram), M + 7 + statW + spacing, y + 12);
+
+        y += statH + 10;
+      } else {
+        // Afficher un message de debug si pas de stats cyber
+        console.log('Pas de stats cyber trouvées pour la classe:', cls);
+      }
+
+      // ============ PIED DE PAGE ============
+      pdf.setFontSize(9);
+      pdf.setTextColor(120, 120, 120);
+      pdf.setFont('helvetica', 'italic');
+      pdf.text('Generated by Cyberpunk Character Generator', W / 2, H - 8, { align: 'center' });
+
+      // ============ DEUXIÈME PAGE : DESCRIPTION ============
+      if (c.description && c.description.trim()) {
+        pdf.addPage();
+        
+        // Bordure élégante pour la deuxième page
+        pdf.setDrawColor(40, 40, 40);
+        pdf.setLineWidth(1.5);
+        pdf.rect(M - 3, M - 3, W - 2 * M + 6, H - 2 * M + 6);
+        pdf.setDrawColor(120, 120, 120);
+        pdf.setLineWidth(0.3);
+        pdf.rect(M - 1, M - 1, W - 2 * M + 2, H - 2 * M + 2);
+
+        let yDesc = M + 15;
+
+        // Header description
+        pdf.setFontSize(16);
+        pdf.setTextColor(40, 40, 40);
+        pdf.setFont('helvetica', 'bold');
+        pdf.text('DESCRIPTION DU PERSONNAGE', W / 2, yDesc, { align: 'center' });
+        
+        // Lignes décoratives
+        pdf.setDrawColor(80, 80, 80);
+        pdf.setLineWidth(0.8);
+        pdf.line(M + 30, yDesc + 3, W - M - 30, yDesc + 3);
+        pdf.setDrawColor(180, 180, 180);
+        pdf.setLineWidth(0.3);
+        pdf.line(M + 30, yDesc + 4, W - M - 30, yDesc + 4);
+        yDesc += 15;
+
+        // Nom du personnage en titre
+        pdf.setFontSize(14);
+        pdf.setTextColor(30, 30, 30);
+        pdf.setFont('helvetica', 'bold');
+        const fullName = `${(c.prenom || '')} ${(c.nom || '')}`.trim() || 'Personnage';
+        pdf.text(fullName, W / 2, yDesc, { align: 'center' });
+        yDesc += 12;
+
+        // Ligne de séparation
+        pdf.setDrawColor(150, 150, 150);
+        pdf.setLineWidth(0.5);
+        pdf.line(M + 20, yDesc, W - M - 20, yDesc);
+        yDesc += 15;
+
+        // Description du personnage
+        pdf.setFontSize(11);
+        pdf.setTextColor(40, 40, 40);
+        pdf.setFont('helvetica', 'normal');
+        
+        // Gérer le texte long avec splitTextToSize
+        const descriptionLines = pdf.splitTextToSize(c.description, W - 2 * M - 20);
+        
+        descriptionLines.forEach(line => {
+          // Vérifier si on a assez de place
+          if (yDesc > H - 30) {
+            pdf.addPage();
+            yDesc = M + 15;
+            
+            // Re-draw les bordures pour la nouvelle page
+            pdf.setDrawColor(40, 40, 40);
+            pdf.setLineWidth(1.5);
+            pdf.rect(M - 3, M - 3, W - 2 * M + 6, H - 2 * M + 6);
+            pdf.setDrawColor(120, 120, 120);
+            pdf.setLineWidth(0.3);
+            pdf.rect(M - 1, M - 1, W - 2 * M + 2, H - 2 * M + 2);
+          }
+          
+          pdf.text(line, M + 10, yDesc);
+          yDesc += 6;
+        });
+      }
+
+      const filename = `${(c.prenom || 'Character')}_${(c.nom || 'Sheet')}_Cyberpunk.pdf`;
       pdf.save(filename);
     }
 
